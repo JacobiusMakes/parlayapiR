@@ -64,6 +64,9 @@ jobs:
           cd "$RUNNER_REPORT/tutorials/fixture-report"
           Rscript run.R scope.csv fixtures.csv observations.csv > explicit.csv
           cmp explicit.csv "$RUNNER_TEMP/sample.csv"
+          cp scope.csv "$RUNNER_REPORT/my scope.csv"
+          Rscript run.R "$RUNNER_REPORT/my scope.csv" > custom.csv
+          cmp custom.csv explicit.csv
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:

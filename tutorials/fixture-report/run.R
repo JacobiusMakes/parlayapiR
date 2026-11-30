@@ -4,6 +4,8 @@ if (!length(args) %in% c(0L, 1L, 3L)) {
   stop("Usage: Rscript run.R [scope.csv [fixtures.csv observations.csv]]")
 }
 script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
+# Rscript on Unix encodes spaces in its --file argument.
+if (!file.exists(script)) script <- gsub("~+~", " ", script, fixed = TRUE)
 base <- dirname(normalizePath(script, mustWork = TRUE))
 source(file.path(base, "..", "point-in-time", "replay.R"))
 source(file.path(base, "fixture_report.R"))
