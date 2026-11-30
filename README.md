@@ -22,6 +22,10 @@ an API key.
 replays late observations and withdrawals using base R. Try six cutoffs in
 your browser or run the same example offline.
 
+[Choose the right fixture for a two-sided report](tutorials/fixture-report/README.md)
+uses two games between the same teams. Download the base-R exercise to see
+which away price the editor could publish at each deadline.
+
 [Prevent accidental many-to-many joins in R](tutorials/quote-joins/README.md)
 uses synthetic quotes to show why event, period, outcome and handicap line
 belong in a comparison key. Run it with base R, no packages or API key.
