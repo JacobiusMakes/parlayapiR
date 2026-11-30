@@ -1,0 +1,8 @@
+fixture_id,book,market,period,stream,updated,received,state,price
+HL-103,Pier Desk,two_way_moneyline,full_game_with_ot,home,2026-10-03T18:53:59Z,2026-10-03T18:54:00Z,quoted,1.91
+HL-110,Pier Desk,two_way_moneyline,full_game_with_ot,away,2026-10-03T18:54:10Z,2026-10-03T18:54:11Z,quoted,2.25
+HL-103,Tower Desk,two_way_moneyline,full_game_with_ot,away,2026-10-03T18:54:20Z,2026-10-03T18:54:21Z,quoted,2.04
+HL-103,Pier Desk,two_way_moneyline,first_half,away,2026-10-03T18:54:30Z,2026-10-03T18:54:31Z,quoted,1.85
+HL-103,Pier Desk,team_total,full_game_with_ot,over,2026-10-03T18:54:40Z,2026-10-03T18:54:41Z,quoted,1.96
+HL-103,Pier Desk,two_way_moneyline,full_game_with_ot,away,2026-10-03T18:54:59Z,2026-10-03T18:55:06Z,quoted,2.02
+HL-103,Pier Desk,two_way_moneyline,full_game_with_ot,away,2026-10-03T18:55:09Z,2026-10-03T18:55:10Z,withdrawn,

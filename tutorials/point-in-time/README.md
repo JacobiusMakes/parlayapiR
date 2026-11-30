@@ -15,6 +15,8 @@ At 14:00:04, an analyst records the home team's price as **1.90**. The archive l
 
 Each selection here belongs to the same fictional event, bookmaker, period and moneyline market. In a real log, identify that entire stream before comparing records. Both clocks in this example share a UTC time base. The receipt timestamp records when the observation became available to this analyst.
 
+For a worked example with two games between the same teams, try [choosing the right fixture for a two-sided report](../fixture-report/README.md). An editor has several away prices in hand and must decide which one belongs in the report.
+
 ## Watch two plausible shortcuts fail
 
 Save the script, start R in that directory, and run these lines. Filtering on source time alone makes the delayed update visible too early.

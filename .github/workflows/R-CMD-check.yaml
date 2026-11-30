@@ -51,6 +51,20 @@ jobs:
           Rscript replay.R
           Rscript test_replay.R
 
+      - name: Check fixture report and offline command
+        working-directory: tutorials/fixture-report
+        run: |
+          Rscript test_report.R
+          export RUNNER_REPORT="$RUNNER_TEMP/fixture report"
+          mkdir -p "$RUNNER_REPORT/tutorials"
+          cp -R ../point-in-time ../fixture-report "$RUNNER_REPORT/tutorials/"
+          cd "$RUNNER_TEMP"
+          Rscript "$RUNNER_REPORT/tutorials/fixture-report/run.R" > sample.csv
+          Rscript -e 'x <- read.csv("sample.csv"); stopifnot(nrow(x) == 2, all(x$fixture_id == "HL-103"), identical(x$decimal_price, c(1.91, NA_real_)), all(x$pair == "incomplete"))'
+          cd "$RUNNER_REPORT/tutorials/fixture-report"
+          Rscript run.R scope.csv fixtures.csv observations.csv > explicit.csv
+          cmp explicit.csv "$RUNNER_TEMP/sample.csv"
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: any::rcmdcheck, any::roxygen2
