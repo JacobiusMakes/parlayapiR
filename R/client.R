@@ -102,13 +102,31 @@ pa_sports_prefix <- function(sandbox) {
   }
 }
 
+pa_sport_aliases <- c(
+  nba = "basketball_nba",
+  wnba = "basketball_wnba",
+  ncaab = "basketball_ncaab",
+  nfl = "americanfootball_nfl",
+  ncaaf = "americanfootball_ncaaf",
+  cfb = "americanfootball_ncaaf",
+  mlb = "baseball_mlb",
+  nhl = "icehockey_nhl",
+  epl = "soccer_epl",
+  mma = "mma",
+  ufc = "mma_mixed_martial_arts"
+)
+
 pa_check_sport <- function(sport) {
-  if (!is.character(sport) || length(sport) != 1L || !nzchar(sport)) {
+  if (!is.character(sport) || length(sport) != 1L || is.na(sport) || !nzchar(sport)) {
     stop(
       "`sport` must be a single sport key string, e.g. \"basketball_nba\". ",
       "See pa_sports() for the full list.",
       call. = FALSE
     )
   }
-  invisible(sport)
+  key <- tolower(sport)
+  if (key %in% names(pa_sport_aliases)) {
+    return(pa_sport_aliases[[key]])
+  }
+  sport
 }

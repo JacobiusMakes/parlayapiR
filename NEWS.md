@@ -1,3 +1,7 @@
+# parlayapiR 0.1.2
+
+- Use short league names in sport-scoped requests. For example, `pa_odds("nba", sandbox = TRUE)` retrieves the fictional NBA board. Full sport keys remain available.
+
 # parlayapiR 0.1.1
 
 - Retrieve event scores and completion flags with `pa_scores()`. A keyless example returns fictional NBA events.
