@@ -11,7 +11,8 @@ pa_base_url <- function() {
 }
 
 pa_user_agent <- function() {
-  "parlayapiR/0.1.0 (https://github.com/JacobiusMakes/parlayapiR)"
+  paste0("parlayapiR/", utils::packageVersion("parlayapiR"),
+         " (https://github.com/JacobiusMakes/parlayapiR)")
 }
 
 # Drop NULL query params and collapse vectors to comma-separated

@@ -34,3 +34,14 @@ test_that("sandbox props return a flat quote table", {
   ))
   expect_gt(nrow(props), 0)
 })
+
+test_that("sandbox scores resolve teams and completion for a fictional event", {
+  skip_on_cran()
+  skip_if_offline("parlay-api.com")
+  games <- pa_scores("basketball_nba", sandbox = TRUE)
+  expect_s3_class(games, "data.frame")
+  expect_true(all(c("id", "home_team", "away_team", "completed", "scores") %in% names(games)))
+  finals <- games[games$completed %in% TRUE, ]
+  expect_gt(nrow(finals), 0)
+  expect_setequal(finals$scores[[1]]$name, c(finals$home_team[1], finals$away_team[1]))
+})

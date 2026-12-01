@@ -1,3 +1,7 @@
+# parlayapiR 0.1.1
+
+- Retrieve event scores and completion flags with `pa_scores()`. A keyless example returns fictional NBA events.
+
 # parlayapiR 0.1.0
 
 Initial release.
