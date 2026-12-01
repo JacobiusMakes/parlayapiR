@@ -62,6 +62,16 @@ pak::pak("JacobiusMakes/parlayapiR")
 remotes::install_github("JacobiusMakes/parlayapiR")
 ```
 
+## Inspect a completed score
+
+Use the [documented R package](https://jacobiusmakes.github.io/parlayapiR/) for this keyless example. The sandbox returns fictional NBA events with team names, scores and a completion flag.
+
+```r
+games <- parlayapiR::pa_scores("basketball_nba", sandbox = TRUE)
+finals <- games[games$completed %in% TRUE, ]
+if (nrow(finals)) finals$scores[[1]]
+```
+
 ## Quickstart, no key needed
 
 Sandbox mode routes requests to keyless `/v1/sandbox/` endpoints that

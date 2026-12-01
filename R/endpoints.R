@@ -81,6 +81,55 @@ pa_odds <- function(sport,
   )
 }
 
+#' Get scores for events in a sport
+#'
+#' Check the completion flag before treating a score as a final result.
+#' A score can be missing for a scheduled event. The live response's
+#' `last_update` records when the response was built. The sandbox returns
+#' fictional events and accepts no lookback or date-format options.
+#'
+#' @inheritParams pa_odds
+#' @param days_from Optional whole number from 1 to 14. Where score history
+#'   is available, requesting completed events over this lookback uses two
+#'   credits instead of the base one credit.
+#' @param date_format Live timestamps in ISO format (`"iso"`) or Unix
+#'   seconds (`"unix"`).
+#' @return A data frame with one row per returned event. The `scores`
+#'   list-column holds team names and score values when available. An
+#'   empty result has zero rows.
+#' @export
+#' @examples
+#' \donttest{
+#' games <- pa_scores("basketball_nba", sandbox = TRUE)
+#' games[, c("id", "home_team", "away_team", "completed")]
+#' }
+pa_scores <- function(sport, days_from = NULL,
+                      date_format = c("iso", "unix"), sandbox = NULL) {
+  pa_check_sport(sport)
+  sandbox <- pa_sandbox_enabled(sandbox)
+  date_format <- match.arg(date_format)
+  query <- list()
+  if (!sandbox) {
+    if (!is.null(days_from) &&
+        !(is.numeric(days_from) && length(days_from) == 1L &&
+          is.finite(days_from) && days_from >= 1 && days_from <= 14 &&
+          days_from == trunc(days_from))) {
+      stop("`days_from` must be a whole number from 1 to 14.", call. = FALSE)
+    }
+    query <- list(daysFrom = days_from, dateFormat = date_format)
+  }
+  events <- pa_request(c(pa_sports_prefix(sandbox), sport, "scores"), query,
+                       sandbox = sandbox)
+  if (length(events) == 0L) {
+    timestamp <- if (sandbox || date_format == "iso") character() else numeric()
+    return(data.frame(id = character(), sport_key = character(),
+                      commence_time = timestamp, completed = logical(),
+                      home_team = character(), away_team = character(),
+                      scores = I(list()), last_update = timestamp))
+  }
+  events
+}
+
 #' Get player props as a flat table
 #'
 #' Fetches player props as a flat data frame of paired over/under

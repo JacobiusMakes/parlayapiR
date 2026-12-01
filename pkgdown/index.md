@@ -23,6 +23,21 @@ parlayapiR::pa_american_to_decimal(c(-125, 150))
 
 To explore the shape of a response, use [the sports list](reference/pa_sports.html) in sandbox mode. Its synthetic records demonstrate the interface. For a report with two games between the same teams, try [choosing the right fixture](https://github.com/JacobiusMakes/parlayapiR/tree/main/tutorials/fixture-report).
 
+## Read an NBA score without a key
+
+The following call returns fictional events. Select one completed event by ID and inspect the team names beside its scores. On a live board, a scheduled game can have an empty score.
+
+```r
+games <- parlayapiR::pa_scores("basketball_nba", sandbox = TRUE)
+finals <- games[games$completed %in% TRUE, ]
+if (nrow(finals)) {
+  print(finals[1, c("id", "home_team", "away_team")])
+  print(finals$scores[[1]])
+}
+```
+
+[Look up the score fields and live lookback cost](reference/pa_scores.html).
+
 ## Use your own project scope
 
 Choose an event, bookmaker, market, period and outcome. Look up the relevant arguments for [game odds](reference/pa_odds.html), [player props](reference/pa_props.html) or [historical odds](reference/pa_historical.html). Coverage and access depend on the requested scope and account. If you need an account for a private request, [get a ParlayAPI key](https://parlay-api.com/signup?utm_source=r_package&utm_medium=reference&utm_campaign=r_first_request) and keep it in your own environment.
