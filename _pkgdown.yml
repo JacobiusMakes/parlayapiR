@@ -10,6 +10,6 @@ reference:
   - title: Request data
     contents: [pa_sports, pa_scores, pa_odds, pa_props, pa_historical, pa_closing_odds]
   - title: Work with prices and probabilities
-    contents: [pa_american_to_decimal, pa_decimal_to_american, pa_implied_prob, pa_devig, pa_kelly]
+    contents: [pa_american_to_decimal, pa_decimal_to_american, pa_implied_prob, pa_hold, pa_devig, pa_kelly]
   - title: Package overview
     contents: [parlayapiR-package]
