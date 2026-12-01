@@ -3,3 +3,6 @@
 ^LICENSE\.md$
 ^\.gitignore$
 ^tutorials$
+^_pkgdown\.yml$
+^pkgdown$
+^docs$

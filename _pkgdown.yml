@@ -1,0 +1,15 @@
+url: https://jacobiusmakes.github.io/parlayapiR/
+template:
+  bootstrap: 5
+home:
+  title: Sports odds data in R
+  description: Look up the R client functions for event odds, historical prices and player props. Try a public tutorial or check the fields an account request needs.
+reference:
+  - title: Configure access
+    contents: [pa_auth, pa_sandbox]
+  - title: Request data
+    contents: [pa_sports, pa_odds, pa_props, pa_historical, pa_closing_odds]
+  - title: Work with prices and probabilities
+    contents: [pa_american_to_decimal, pa_decimal_to_american, pa_implied_prob, pa_devig, pa_kelly]
+  - title: Package overview
+    contents: [parlayapiR-package]

@@ -11,6 +11,8 @@ account access. The package provides HTTP clients and local calculations
 for devigging and Kelly sizing; those calculations depend on their inputs
 and do not establish a profitable betting strategy.
 
+[Browse the searchable R function reference](https://jacobiusmakes.github.io/parlayapiR/reference/index.html) for package arguments, return values and examples.
+
 Built for the R modeling community: everything returns plain data
 frames, the math functions are pure R with no network dependency, and a
 sandbox mode lets you run every example, test, and the vignette without
