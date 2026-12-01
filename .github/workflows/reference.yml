@@ -26,11 +26,32 @@ jobs:
         shell: Rscript {0}
         run: |
           roxygen2::roxygenise()
+          # A clean checkout has no man/ directory. Resolve cross-links after all topics exist.
+          roxygen2::roxygenise()
           pkgdown::build_site(examples = FALSE, new_process = FALSE, install = FALSE)
           exports <- getNamespaceExports("parlayapiR")
           reference <- paste(readLines("docs/reference/index.html"), collapse = "\n")
           stopifnot(all(vapply(exports, function(name) grepl(name, reference, fixed = TRUE), logical(1))))
           stopifnot(file.exists("docs/sitemap.xml"), file.exists("docs/reference/pa_odds.html"))
+      - name: Build and install the documented source package
+        run: |
+          cd "$RUNNER_TEMP"
+          R CMD build --no-manual "$GITHUB_WORKSPACE"
+          mkdir -p "$GITHUB_WORKSPACE/docs/r/src/contrib"
+          mv parlayapiR_*.tar.gz "$GITHUB_WORKSPACE/docs/r/src/contrib/"
+          cd "$GITHUB_WORKSPACE"
+          Rscript - <<'RSCRIPT'
+          repo <- normalizePath("docs/r")
+          tools::write_PACKAGES(file.path(repo, "src", "contrib"), type = "source")
+          lib <- tempfile()
+          dir.create(lib)
+          .libPaths(c(lib, .libPaths()))
+          install.packages("parlayapiR", lib = lib, repos = paste0("file://", repo), type = "source")
+          stopifnot(normalizePath(find.package("parlayapiR")) == file.path(lib, "parlayapiR"))
+          stopifnot(all.equal(parlayapiR::pa_american_to_decimal(c(-125, 150)), c(1.8, 2.5)))
+          help_topics <- names(tools::Rd_db("parlayapiR", lib.loc = lib))
+          stopifnot("pa_odds.Rd" %in% help_topics, "pa_sandbox.Rd" %in% help_topics)
+          RSCRIPT
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

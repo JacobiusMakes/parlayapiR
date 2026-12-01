@@ -10,11 +10,12 @@ At 14:00:04 an analyst had seen a price of 1.90. A 2.10 update stamped 14:00:03 
 
 ## Try a calculation in a fresh R session
 
-Install the public client from GitHub. The calculation below runs locally once the package is installed.
+Install the dependencies from CRAN and the documented client from the project’s R package repository. The calculation below runs locally once the package is installed.
 
 ```r
-install.packages("remotes")  # If remotes is not installed
-remotes::install_github("JacobiusMakes/parlayapiR")
+install.packages(c("httr2", "jsonlite"), repos = "https://cloud.r-project.org")
+install.packages("parlayapiR", repos = "https://jacobiusmakes.github.io/parlayapiR/r",
+                 type = "source")
 
 parlayapiR::pa_american_to_decimal(c(-125, 150))
 # 1.8  2.5
