@@ -70,3 +70,47 @@ pa_implied_prob <- function(odds, odds_format = c("decimal", "american")) {
   }
   1 / odds
 }
+
+#' Measure the overround in a quoted market
+#'
+#' Include all mutually exclusive outcomes from the same bookmaker, event,
+#' market, line and observation time. Overround measures the margin implied
+#' by those prices. Realized bookmaker revenue depends on the bets placed.
+#'
+#' @param odds Numeric vector of prices for a complete market.
+#' @param probs Numeric vector of implied probabilities in (0, 1).
+#'   Supply exactly one of `odds` and `probs`.
+#' @param odds_format The format of `odds`, either `"decimal"` or `"american"`.
+#' @return A single number equal to the sum of implied probabilities minus one.
+#'   Multiply by 100 to express it as a percentage.
+#' @export
+#' @examples
+#' pa_hold(c(-110, -110), odds_format = "american")
+#' pa_hold(c(2.45, 3.40, 3.10))
+pa_hold <- function(odds = NULL,
+                    probs = NULL,
+                    odds_format = c("decimal", "american")) {
+  sum(market_probabilities(odds, probs, match.arg(odds_format))) - 1
+}
+
+market_probabilities <- function(odds, probs, odds_format) {
+  if (is.null(odds) == is.null(probs)) {
+    stop("Supply exactly one of `odds` or `probs`.", call. = FALSE)
+  }
+  if (!is.null(odds)) {
+    probs <- pa_implied_prob(odds, odds_format = odds_format)
+  }
+  if (!is.numeric(probs) || length(probs) < 2L) {
+    stop(
+      "A complete market needs the probabilities of at least two outcomes ",
+      "from the same quote.",
+      call. = FALSE
+    )
+  }
+  if (anyNA(probs) || any(probs <= 0) || any(probs >= 1)) {
+    stop("All implied probabilities must be strictly between 0 and 1.",
+      call. = FALSE
+    )
+  }
+  probs
+}

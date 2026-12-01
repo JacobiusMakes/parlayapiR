@@ -40,24 +40,7 @@ pa_devig <- function(odds = NULL,
                      odds_format = c("decimal", "american")) {
   method <- match.arg(method)
   odds_format <- match.arg(odds_format)
-  if (is.null(odds) == is.null(probs)) {
-    stop("Supply exactly one of `odds` or `probs`.", call. = FALSE)
-  }
-  if (!is.null(odds)) {
-    probs <- pa_implied_prob(odds, odds_format = odds_format)
-  }
-  if (!is.numeric(probs) || length(probs) < 2L) {
-    stop(
-      "Devigging needs the probabilities of at least two outcomes ",
-      "covering one full market.",
-      call. = FALSE
-    )
-  }
-  if (anyNA(probs) || any(probs <= 0) || any(probs >= 1)) {
-    stop("All implied probabilities must be strictly between 0 and 1.",
-      call. = FALSE
-    )
-  }
+  probs <- market_probabilities(odds, probs, odds_format)
   total <- sum(probs)
   fair <- switch(method,
     multiplicative = probs / total,

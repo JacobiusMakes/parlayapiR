@@ -97,6 +97,9 @@ The math functions never touch the network at all:
 
 ```r
 # Remove the bookmaker margin from a -110 / -110 market
+# Both sides of one fictional two-way market quoted by the same book
+100 * pa_hold(c(-110, -110), odds_format = "american")
+#> [1] 4.761905
 pa_devig(c(-110, -110), odds_format = "american")
 #>     implied fair_prob fair_decimal
 #> 1 0.5238095       0.5            2
@@ -136,6 +139,7 @@ closes <- pa_closing_odds("basketball_nba", season = "2024")
 | `pa_props()` | Player props as a flat over/under quote table |
 | `pa_historical()` | Historical odds snapshot at a timestamp |
 | `pa_closing_odds()` | Historical closing lines, including prop closes |
+| `pa_hold()` | Calculate quoted overround for one complete market |
 | `pa_devig()` | Remove the vig: multiplicative, additive, or power |
 | `pa_kelly()` | Kelly criterion stake sizing (vectorized, clamped at 0) |
 | `pa_implied_prob()`, `pa_american_to_decimal()`, `pa_decimal_to_american()` | Odds conversions |

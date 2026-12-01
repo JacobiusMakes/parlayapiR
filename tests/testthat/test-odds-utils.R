@@ -32,3 +32,19 @@ test_that("conversion input validation", {
   expect_error(pa_implied_prob(1), "greater than 1")
   expect_error(pa_american_to_decimal("x"), "numeric")
 })
+
+test_that("quoted overround agrees across formats and with devigging", {
+  expect_equal(pa_hold(c(-110, -110), odds_format = "american"), 1 / 21)
+  prices <- c(2.45, 3.40, 3.10)
+  expect_identical(pa_hold(prices), attr(pa_devig(prices), "overround"))
+  expect_equal(pa_hold(probs = c(0.48, 0.50)), -0.02)
+  expect_equal(pa_hold(c(2, 2)), 0)
+})
+
+test_that("overround requires a complete market with valid probabilities", {
+  expect_error(pa_hold(c(-110), odds_format = "american"), "at least two")
+  expect_error(pa_hold(), "exactly one")
+  expect_error(pa_hold(c(2, 2), c(0.5, 0.5)), "exactly one")
+  expect_error(pa_hold(probs = c(0.5, NA_real_)), "between 0 and 1")
+  expect_error(pa_hold(probs = c(0.5, 1)), "between 0 and 1")
+})

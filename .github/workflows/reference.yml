@@ -58,6 +58,7 @@ jobs:
           stopifnot(normalizePath(find.package("parlayapiR")) == file.path(lib, "parlayapiR"))
           stopifnot(all.equal(parlayapiR::pa_american_to_decimal(c(-125, 150)), c(1.8, 2.5)))
           stopifnot("pa_scores" %in% getNamespaceExports("parlayapiR"))
+          stopifnot(isTRUE(all.equal(parlayapiR::pa_hold(c(-110, -110), odds_format = "american"), 1 / 21)))
           expected_version <- unname(read.dcf("DESCRIPTION")[1, "Version"])
           stopifnot(identical(as.character(packageVersion("parlayapiR", lib.loc = lib)), expected_version))
           help_topics <- names(tools::Rd_db("parlayapiR", lib.loc = lib))

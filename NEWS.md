@@ -1,3 +1,7 @@
+# parlayapiR 0.1.3
+
+- Added `pa_hold()` to measure overround in a complete market using decimal prices, American prices or implied probabilities.
+
 # parlayapiR 0.1.2
 
 - Use short league names in sport-scoped requests. For example, `pa_odds("nba", sandbox = TRUE)` retrieves the fictional NBA board. Full sport keys remain available.
