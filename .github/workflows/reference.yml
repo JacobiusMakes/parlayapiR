@@ -35,11 +35,18 @@ jobs:
           stopifnot(file.exists("docs/sitemap.xml"), file.exists("docs/reference/pa_odds.html"))
       - name: Build and install the documented source package
         run: |
-          cd "$RUNNER_TEMP"
-          R CMD build --no-manual "$GITHUB_WORKSPACE"
-          mkdir -p "$GITHUB_WORKSPACE/docs/r/src/contrib"
-          mv parlayapiR_*.tar.gz "$GITHUB_WORKSPACE/docs/r/src/contrib/"
-          cd "$GITHUB_WORKSPACE"
+          version=$(Rscript -e 'cat(read.dcf("DESCRIPTION")[1, "Version"])')
+          archive="parlayapiR_${version}.tar.gz"
+          dest="$GITHUB_WORKSPACE/docs/r/src/contrib"
+          mkdir -p "$dest"
+          if [ -f "pkgdown/assets/r/src/contrib/$archive" ]; then
+            # A documentation rebuild must serve the exact source archive already released.
+            cmp "pkgdown/assets/r/src/contrib/$archive" "$dest/$archive"
+          else
+            build_dir=$(mktemp -d "$RUNNER_TEMP/parlayapiR-build.XXXXXX")
+            (cd "$build_dir" && R CMD build --no-manual "$GITHUB_WORKSPACE")
+            mv "$build_dir/$archive" "$dest/$archive"
+          fi
           Rscript - <<'RSCRIPT'
           repo <- normalizePath("docs/r")
           stopifnot(all(file.exists(file.path(repo, "src/contrib", paste0("parlayapiR_", c("0.1.0", "0.1.1"), ".tar.gz")))))
