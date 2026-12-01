@@ -21,6 +21,8 @@ parlayapiR::pa_american_to_decimal(c(-125, 150))
 # 1.8  2.5
 ```
 
+[Check whether two rounded prices really match](odds-rounding.html). The worked example compares American −110 with decimal 1.91 and runs with the same local R helpers.
+
 To explore the shape of a response, use [the sports list](reference/pa_sports.html) in sandbox mode. Its synthetic records demonstrate the interface. For a report with two games between the same teams, try [choosing the right fixture](https://github.com/JacobiusMakes/parlayapiR/tree/main/tutorials/fixture-report).
 
 ## Read an NBA score without a key

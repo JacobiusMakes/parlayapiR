@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When two odds quotes round to the same price | parlayapiR</title>
+  <meta name="description" content="Compare an American quote with a decimal quote before rounding. Work through a fictional example and reproduce it with the R client.">
+  <link rel="canonical" href="https://jacobiusmakes.github.io/parlayapiR/odds-rounding.html">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #172d33; background: #f8faf8; font: 17px/1.55 system-ui, sans-serif }
+    main { max-width: 48rem; margin: 0 auto; padding: 2rem clamp(1rem,5vw,3rem) 3rem }
+    h1 { font-size: clamp(2rem,5vw,3.3rem); line-height: 1.05; max-width: 17ch; margin: 1rem 0 }
+    h2 { font-size: 1.32rem; line-height: 1.25; margin-top: 1.8rem }
+    a { color: #125848; text-underline-offset: .18em }
+    .panel { background: white; border: 1px solid #bccfc8; border-radius: .65rem; padding: 1rem 1.2rem }
+    .controls { display: flex; flex-wrap: wrap; gap: .8rem 1rem; margin-bottom: 1rem }
+    label { flex: 1 1 12rem; font-weight: 650 }
+    input { display: block; width: 100%; margin: .2rem 0; font: inherit; padding: .45rem; border: 1px solid #6a8279; border-radius: .3rem }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums }
+    th, td { text-align: left; vertical-align: top; padding: .5rem .3rem; border-bottom: 1px solid #d0ded7; overflow-wrap: anywhere }
+    th:first-child { width: 44% }
+    #verdict { color: #174c42; font-weight: 670; margin: .8rem 0 0 }
+    code, pre { font-family: ui-monospace, monospace; font-size: .92em }
+    pre { overflow-x: auto; background: #eaf1ec; border-radius: .3rem; padding: 1rem }
+    small { color: #415a51 }
+    [hidden] { display: none !important }
+  </style>
+</head>
+<body>
+<main>
+  <a href="https://jacobiusmakes.github.io/parlayapiR/">parlayapiR reference</a>
+  <h1>Do these two prices match?</h1>
+  <p>A fictional feed reports American odds of −110. A second feed reports decimal odds of 1.91. Both display as 1.91 to two decimal places. Keep the original quote and format when comparing the two records.</p>
+  <section class="panel" aria-labelledby="compare">
+    <h2 id="compare">Compare the source values</h2>
+    <div class="controls" id="controls" hidden>
+      <label>American price<input id="american" value="-110" inputmode="text" maxlength="8" autocomplete="off" spellcheck="false" aria-describedby="limits"></label>
+      <label>Decimal price<input id="decimal" value="1.91" inputmode="decimal" maxlength="14" autocomplete="off" spellcheck="false" aria-describedby="limits"></label>
+    </div>
+    <small id="limits" hidden>Use a whole American price with magnitude 100 to 999,999 and a decimal price above 1 with up to six digits on each side of the decimal point.</small>
+    <table>
+      <thead><tr><th scope="col">Measure</th><th scope="col">American input</th><th scope="col">Decimal input</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Exact decimal as a ratio</th><td id="exact-a">21/11</td><td id="exact-b">191/100</td></tr>
+        <tr><th scope="row">Decimal shown to two places</th><td id="shown-a">1.91</td><td id="shown-b">1.91</td></tr>
+        <tr><th scope="row">Raw implied probability</th><td id="prob-a">52.3810%</td><td id="prob-b">52.3560%</td></tr>
+      </tbody>
+    </table>
+    <p role="status" id="verdict">Different source prices. Both display as 1.91.</p>
+    <noscript><p>The table shows the worked −110 and 1.91 example. Enable JavaScript to change the inputs, or run the R calculation below.</p></noscript>
+  </section>
+  <p>For −110, decimal odds are 1 + 100/110, or 21/11. The literal decimal 1.91 is 191/100. Cross-multiplying gives 2,100 and 2,101. Rounding both values first loses that difference. The implied probabilities above are reciprocals of the source prices and include any margin present in those quotes.</p>
+  <p>Try +150 beside 2.50 for an exact match. A numeric match alone cannot establish that the feeds quoted the same event, market, outcome or time.</p>
+  <h2>Reproduce the worked example in R</h2>
+  <p>With <a href="https://jacobiusmakes.github.io/parlayapiR/#try-a-calculation-in-a-fresh-r-session">parlayapiR installed</a>, these functions run locally. They require no account or API request.</p>
+  <pre><code id="r-example">american = -110
+decimal = 1.91
+from_american = parlayapiR::pa_american_to_decimal(american)
+prices = c(from_american, decimal)
+data.frame(
+  source = c("American -110", "Decimal 1.91"),
+  decimal_price = prices,
+  two_places = sprintf("%.2f", prices),
+  implied_percent = 100 * parlayapiR::pa_implied_prob(prices)
+)</code></pre>
+  <p><a href="https://parlay-api.com/tools/odds-converter?utm_source=r_package&amp;utm_medium=reference&amp;utm_campaign=r_first_request">Convert a fractional price or implied probability</a> · <a href="https://parlay-api.com/docs?utm_source=r_package&amp;utm_medium=reference&amp;utm_campaign=r_first_request">Read the API documentation</a></p>
+  <p><a href="odds-rounding.html" download>Download the offline widget</a> · <a href="https://github.com/JacobiusMakes/parlayapiR/blob/main/pkgdown/assets/odds-rounding.html">View the source on GitHub</a></p>
+</main>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const cells = ['exact-a', 'exact-b', 'shown-a', 'shown-b', 'prob-a', 'prob-b'];
+
+  function ratio(numerator, denominator) {
+    let a = numerator;
+    let b = denominator;
+    while (b !== 0n) [a, b] = [b, a % b];
+    return [numerator / a, denominator / a];
+  }
+
+  function americanPrice(text) {
+    if (!/^[+-]?[1-9]\d{2,5}$/.test(text)) return null;
+    const value = BigInt(text);
+    return value > 0n ? ratio(100n + value, 100n) : ratio(100n - value, -value);
+  }
+
+  function decimalPrice(text) {
+    if (!/^\d{1,6}(?:\.\d{1,6})?$/.test(text)) return null;
+    const [whole, fraction = ''] = text.split('.');
+    const denominator = 10n ** BigInt(fraction.length);
+    const numerator = BigInt(whole + fraction);
+    return numerator > denominator ? ratio(numerator, denominator) : null;
+  }
+
+  function fixed([numerator, denominator], places) {
+    const scale = 10n ** BigInt(places);
+    const rounded = (2n * numerator * scale + denominator) / (2n * denominator);
+    return (rounded / scale) + '.' + String(rounded % scale).padStart(places, '0');
+  }
+
+  function update() {
+    const a = americanPrice(get('american').value.trim());
+    const b = decimalPrice(get('decimal').value.trim());
+    get('american').setAttribute('aria-invalid', String(!a));
+    get('decimal').setAttribute('aria-invalid', String(!b));
+    if (!a || !b) {
+      for (const id of cells) get(id).textContent = '—';
+      get('verdict').textContent = 'Enter two valid prices to compare them.';
+      return;
+    }
+    const displayed = [fixed(a, 2), fixed(b, 2)];
+    for (const [i, price] of [a, b].entries()) {
+      const id = i === 0 ? 'a' : 'b';
+      get('exact-' + id).textContent = price.join('/');
+      get('shown-' + id).textContent = displayed[i];
+      get('prob-' + id).textContent = fixed([100n * price[1], price[0]], 4) + '%';
+    }
+    const equal = a[0] === b[0] && a[1] === b[1];
+    const sameDisplay = displayed[0] === displayed[1];
+    get('verdict').textContent = (equal ? 'Exact source-price match.' : 'Different source prices.') +
+      (sameDisplay ? ' Both display as ' + displayed[0] + '.' : ' The two-place displays also differ.');
+  }
+  get('controls').addEventListener('input', update);
+  update();
+  get('controls').hidden = false;
+  get('limits').hidden = false;
+})();
+</script>
+</body>
+</html>

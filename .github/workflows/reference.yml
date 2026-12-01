@@ -61,6 +61,14 @@ jobs:
           stopifnot(isTRUE(all.equal(parlayapiR::pa_hold(c(-110, -110), odds_format = "american"), 1 / 21)))
           expected_version <- unname(read.dcf("DESCRIPTION")[1, "Version"])
           stopifnot(identical(as.character(packageVersion("parlayapiR", lib.loc = lib)), expected_version))
+          # Execute the R code visitors can copy from the published widget against
+          # the archive installed above. Its two source prices agree only after rounding.
+          widget <- xml2::read_html("docs/odds-rounding.html")
+          snippet <- xml2::xml_text(xml2::xml_find_first(widget, "//*[@id='r-example']"))
+          result <- eval(parse(text = snippet), envir = new.env())
+          stopifnot(nrow(result) == 2L, identical(result$two_places, c("1.91", "1.91")))
+          stopifnot(isTRUE(all.equal(result$decimal_price, c(21/11, 191/100))))
+          stopifnot(isTRUE(all.equal(result$implied_percent, c(1100/21, 10000/191))))
           help_topics <- names(tools::Rd_db("parlayapiR", lib.loc = lib))
           stopifnot("pa_odds.Rd" %in% help_topics, "pa_sandbox.Rd" %in% help_topics)
           RSCRIPT
