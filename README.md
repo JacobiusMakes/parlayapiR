@@ -50,17 +50,19 @@ for Python 3.9 or later. Unpriced work keeps the total credit estimate unknown.
 
 ## Installation
 
-Not on CRAN yet (see [CRAN.md](CRAN.md) for the submission runbook).
-Install from GitHub:
+Install the released source package from the ParlayAPI R repository. Base R reads the package index and uses CRAN for dependencies.
 
 ```r
-# install.packages("pak")
-pak::pak("JacobiusMakes/parlayapiR")
-
-# or
-# install.packages("remotes")
-remotes::install_github("JacobiusMakes/parlayapiR")
+install.packages(
+  "parlayapiR",
+  repos = c(ParlayAPI = "https://jacobiusmakes.github.io/parlayapiR/r",
+            CRAN = "https://cloud.r-project.org"),
+  type = "source"
+)
+packageVersion("parlayapiR")
 ```
+
+This repository supports R 4.1 or later. For development builds, use `pak::pak("JacobiusMakes/parlayapiR")`. The [CRAN submission notes](CRAN.md) track the separate CRAN process.
 
 ## Inspect a completed score
 
