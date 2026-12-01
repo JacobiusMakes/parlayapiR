@@ -14,6 +14,9 @@ test_that("sandbox odds return TOA-shaped events", {
   skip_on_cran()
   skip_if_offline("parlay-api.com")
   events <- pa_odds("basketball_nba", markets = "h2h", sandbox = TRUE)
+  alias <- pa_odds("NBA", markets = "h2h", sandbox = TRUE)
+  expect_gt(nrow(alias), 0L)
+  expect_identical(sort(alias$id), sort(events$id))
   expect_s3_class(events, "data.frame")
   expect_true(all(
     c("home_team", "away_team", "commence_time", "bookmakers") %in%

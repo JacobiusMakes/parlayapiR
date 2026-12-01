@@ -32,7 +32,8 @@ pa_sports <- function(all = FALSE, sandbox = NULL) {
 #' In sandbox mode the endpoint is keyless and serves synthetic events;
 #' sandbox prices are always American regardless of `odds_format`.
 #'
-#' @param sport Sport key string, e.g. `"basketball_nba"`. See
+#' @param sport A sport key such as `"basketball_nba"` or a short league name
+#'   such as `"nba"`, `"nfl"`, `"nhl"` or `"epl"`. See
 #'   [pa_sports()].
 #' @param regions Comma-separated regions string or character vector,
 #'   default `"us"`.
@@ -60,7 +61,7 @@ pa_odds <- function(sport,
                     commence_time_from = NULL,
                     commence_time_to = NULL,
                     sandbox = NULL) {
-  pa_check_sport(sport)
+  sport <- pa_check_sport(sport)
   odds_format <- match.arg(odds_format)
   sandbox <- pa_sandbox_enabled(sandbox)
   query <- list(
@@ -105,7 +106,7 @@ pa_odds <- function(sport,
 #' }
 pa_scores <- function(sport, days_from = NULL,
                       date_format = c("iso", "unix"), sandbox = NULL) {
-  pa_check_sport(sport)
+  sport <- pa_check_sport(sport)
   sandbox <- pa_sandbox_enabled(sandbox)
   date_format <- match.arg(date_format)
   query <- list()
@@ -159,7 +160,7 @@ pa_props <- function(sport,
                      limit = NULL,
                      offset = NULL,
                      sandbox = NULL) {
-  pa_check_sport(sport)
+  sport <- pa_check_sport(sport)
   odds_format <- match.arg(odds_format)
   sandbox <- pa_sandbox_enabled(sandbox)
   query <- list(markets = markets, bookmakers = bookmakers)
@@ -208,7 +209,7 @@ pa_historical <- function(sport,
                           markets = "h2h",
                           odds_format = c("decimal", "american"),
                           sandbox = NULL) {
-  pa_check_sport(sport)
+  sport <- pa_check_sport(sport)
   odds_format <- match.arg(odds_format)
   if (pa_sandbox_enabled(sandbox)) {
     stop(
@@ -260,7 +261,7 @@ pa_closing_odds <- function(sport,
                             player = NULL,
                             odds_format = c("american", "decimal"),
                             sandbox = NULL) {
-  pa_check_sport(sport)
+  sport <- pa_check_sport(sport)
   odds_format <- match.arg(odds_format)
   if (pa_sandbox_enabled(sandbox)) {
     stop(

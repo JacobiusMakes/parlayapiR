@@ -42,7 +42,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           Rscript - <<'RSCRIPT'
           repo <- normalizePath("docs/r")
-          stopifnot(file.exists(file.path(repo, "src/contrib/parlayapiR_0.1.0.tar.gz")))
+          stopifnot(all(file.exists(file.path(repo, "src/contrib", paste0("parlayapiR_", c("0.1.0", "0.1.1"), ".tar.gz")))))
           tools::write_PACKAGES(file.path(repo, "src", "contrib"), type = "source")
           lib <- tempfile()
           dir.create(lib)
@@ -51,6 +51,8 @@ jobs:
           stopifnot(normalizePath(find.package("parlayapiR")) == file.path(lib, "parlayapiR"))
           stopifnot(all.equal(parlayapiR::pa_american_to_decimal(c(-125, 150)), c(1.8, 2.5)))
           stopifnot("pa_scores" %in% getNamespaceExports("parlayapiR"))
+          expected_version <- unname(read.dcf("DESCRIPTION")[1, "Version"])
+          stopifnot(identical(as.character(packageVersion("parlayapiR", lib.loc = lib)), expected_version))
           help_topics <- names(tools::Rd_db("parlayapiR", lib.loc = lib))
           stopifnot("pa_odds.Rd" %in% help_topics, "pa_sandbox.Rd" %in% help_topics)
           RSCRIPT

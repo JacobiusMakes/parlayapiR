@@ -82,7 +82,8 @@ library(parlayapiR)
 
 pa_sports(sandbox = TRUE)
 
-events <- pa_odds("basketball_nba", markets = "h2h", sandbox = TRUE)
+# Short league names work too, including nba, nfl, mlb, nhl and epl.
+events <- pa_odds("nba", markets = "h2h", sandbox = TRUE)
 events$home_team
 
 props <- pa_props("basketball_nba", sandbox = TRUE)
