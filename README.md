@@ -109,9 +109,7 @@ pa_kelly(0.55, +110, odds_format = "american", fraction = 0.25,
 
 ## Going live
 
-Get a free key at [parlay-api.com](https://parlay-api.com) (1,000
-credits per month, no card required; paid tiers are listed at
-[parlay-api.com/pricing](https://parlay-api.com/pricing)). Then:
+Once your sandbox request works, [create a free account](https://parlay-api.com/signup?utm_source=github&utm_medium=sdk_readme&utm_campaign=r_first_request) to get your own API key. Check the [current plans and credit allowances](https://parlay-api.com/pricing?utm_source=github&utm_medium=sdk_readme&utm_campaign=r_first_request) for your workload. Set the key in your R session before making a live request.
 
 ```r
 pa_auth("your-api-key")   # or set PARLAY_API_KEY in .Renviron
