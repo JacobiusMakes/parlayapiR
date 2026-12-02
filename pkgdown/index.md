@@ -8,9 +8,15 @@ At 14:00:04 an analyst had seen a price of 1.90. A 2.10 update stamped 14:00:03 
 
 [Open the replay tutorial](https://github.com/JacobiusMakes/parlayapiR/tree/main/tutorials/point-in-time). The tutorial appears in [R Weekly, issue 49 of 2026](https://rweekly.org/2026-W49.html).
 
+## Which book offers the better home price?
+
+Two fictional books price the same game. North shows +150 on the home side and −175 on the away side. South shows +145 and −165. North offers the higher home return, while South has the lower excess implied probability across both sides.
+
+[Open the editable two-book comparison in webR](https://webr.r-wasm.org/latest/#code=eJyVU9Fu01AM%2FRUr4yGBtF0RBSliDwiB9jCBtPG2TJWTuM3Vkutwr7N0Qvz7fJOWDqliog9RE%2FscH9vHt78iiy1FWVRy26Gj%2BXWURh1KrZ8WNbe0GKhY957c4nmG0E40Q2Muy4z1gk0T5wp0DT5iZ67zKAVHHXu4gFIjtUjns0UgaXtr5HHuZm3fiHkg52nObhsQx7yA1ZQBfTsFkyS3uT2DHwPDxpRi2GIDBfO9T0FqAq99QIH%2BnqRQNZq0k95RCt5U5AFtBVxoHw8YsCCmpXkg%2FFyj3RKwJeicKWlks%2BB6O9JuTEOAWzT6yuCJYKhNWcM0DeOVquUH8sr1s2fRSh9nUKHgfONUURwU7mfwjZ3UU5s33Ie%2FSZpbOPULkx9Ry9V5Cst3qyQFHPBx%2FDZbflilMFu%2BX4WhTFVfBcS6otK0OhaVcFxFlnW4VinaHNq18CErfoZUnpGgc1ycQJu2awxVY%2Fg5LAWuKr%2FesGtRVFseHepob7kNiv%2BHMuS%2FQLnP1Ik7x71VfCmBfXyJl%2Bfn8BriYytv4KhhBkud4lsl0T1b2RdVm%2FIwD0cQrPr109XNlyTY4vuhAhg%2FGoF2JXkPe90QKLEwjVoZsHSsoYKlBl2sWmP0wxlchjUelrLnEdZj0dtQc1royEE4B7UfIAzGWmO30%2FY9NTTaXJlKFPXPpdnWmj9GJ3wW3NShFzqMMNjt9pQlLi6gxV18IpTcpermpsHO0zjwYNAkPPJ8GvpU%2FooHrS4Dz8JFwZ8V%2FFvE35sKKoyNT8VelhH9vnsCe9GeGA%3D%3D&jz). Press **Run** to load the R package and print both measures. Change +145 to +155 and run it again. You can also [download the R script](https://raw.githubusercontent.com/JacobiusMakes/parlayapiR/main/tutorials/two-book-comparison/compare.R) to use with the locally installed package.
+
 ## Try a calculation in a fresh R session
 
-Install the dependencies from CRAN and the documented client from the project’s R package repository. The calculation below runs locally once the package is installed.
+The [R-multiverse Community listing](https://community.r-multiverse.org/parlayapiR) and the project’s package repository both distribute the client. The commands below use the project repository and CRAN dependencies. The calculation below runs locally once the package is installed.
 
 ```r
 install.packages(c("httr2", "jsonlite"), repos = "https://cloud.r-project.org")
