@@ -34,6 +34,7 @@ jobs:
           stopifnot(all(vapply(exports, function(name) grepl(name, reference, fixed = TRUE), logical(1))))
           stopifnot(file.exists("docs/sitemap.xml"), file.exists("docs/reference/pa_odds.html"))
       - name: Build and install the documented source package
+        id: source-package
         run: |
           version=$(Rscript -e 'cat(read.dcf("DESCRIPTION")[1, "Version"])')
           archive="parlayapiR_${version}.tar.gz"
@@ -46,6 +47,7 @@ jobs:
             build_dir=$(mktemp -d "$RUNNER_TEMP/parlayapiR-build.XXXXXX")
             (cd "$build_dir" && R CMD build --no-manual "$GITHUB_WORKSPACE")
             mv "$build_dir/$archive" "$dest/$archive"
+            echo "candidate=docs/r/src/contrib/$archive" >> "$GITHUB_OUTPUT"
           fi
           Rscript - <<'RSCRIPT'
           repo <- normalizePath("docs/r")
@@ -71,7 +73,20 @@ jobs:
           stopifnot(isTRUE(all.equal(result$implied_percent, c(1100/21, 10000/191))))
           help_topics <- names(tools::Rd_db("parlayapiR", lib.loc = lib))
           stopifnot("pa_odds.Rd" %in% help_topics, "pa_sandbox.Rd" %in% help_topics)
+          historical <- tools::Rd_db("parlayapiR", lib.loc = lib)[["pa_historical.Rd"]]
+          rendered <- paste(capture.output(tools::Rd2txt(historical)), collapse = " ")
+          help_text <- gsub("[[:space:]]+", " ", rendered)
+          stopifnot(grepl("first ten characters", help_text, fixed = TRUE),
+                    grepl("can return an empty result", help_text, fixed = TRUE))
           RSCRIPT
+      - name: Save the tested source archive for a new package version
+        if: github.event_name == 'pull_request' && steps.source-package.outputs.candidate != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tested-source-package
+          path: ${{ steps.source-package.outputs.candidate }}
+          if-no-files-found: error
+          retention-days: 3
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
