@@ -10,8 +10,8 @@
 #'   existing parsing code carries over.
 #' * [pa_props()] fetches player props as a flat data frame of paired
 #'   over/under quotes.
-#' * [pa_historical()] and [pa_closing_odds()] retrieve historical
-#'   snapshots and closing lines.
+#' * [pa_historical()] and [pa_closing_odds()] retrieve game-date
+#'   odds and closing lines.
 #' * [pa_devig()] removes the bookmaker margin from a set of quoted
 #'   prices by the multiplicative, additive, or power method.
 #' * [pa_kelly()] sizes a bet with the Kelly criterion.

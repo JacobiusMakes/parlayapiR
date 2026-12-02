@@ -14,9 +14,9 @@ and do not establish a profitable betting strategy.
 [Browse the searchable R function reference](https://jacobiusmakes.github.io/parlayapiR/reference/index.html) for package arguments, return values and examples.
 
 Built for the R modeling community: everything returns plain data
-frames, the math functions are pure R with no network dependency, and a
-sandbox mode lets you run every example, test, and the vignette without
-an API key.
+frames, the math functions are pure R with no network dependency, and the
+sandbox provides keyless examples for current odds, scores and props.
+Archive requests require a key.
 
 ## Start with an offline tutorial
 
@@ -123,12 +123,21 @@ pa_auth("your-api-key")   # or set PARLAY_API_KEY in .Renviron
 events <- pa_odds("basketball_nba", markets = "h2h,spreads,totals")
 props  <- pa_props("baseball_mlb", markets = "player_strikeouts")
 
-# Historical snapshot, subject to dataset and account availability
-snap <- pa_historical("basketball_nba", date = "2024-10-19T12:00:00Z")
-
 # Closing lines, the calibration target for backtests
 closes <- pa_closing_odds("basketball_nba", season = "2024")
 ```
+
+### Look up a game date
+
+Start with the [free archive lookup](https://parlay-api.com/historical-coverage) for your sport and source. The earliest and latest dates can have gaps between them. Choose a UTC game date inside your plan's lookback. When you are ready to spend credits, this request uses 10 for one region and one moneyline market, even if the lookup returns no events.
+
+```r
+# Replace the example date with your chosen UTC game date.
+games <- pa_historical("basketball_nba", date = "2026-11-29",
+                       regions = "us", markets = "h2h")
+```
+
+Passing a timestamp still selects its first ten characters for the game-date lookup. For example, `2026-11-29T23:30:00-05:00` falls on November 30 UTC. Pass `"2026-11-30"` if that is the game date you intend. To replay the price your system saw at a particular time, retain timestamped quote arrivals as shown in the [decision-time tutorial](tutorials/point-in-time/README.md).
 
 ## Functions
 
@@ -137,7 +146,7 @@ closes <- pa_closing_odds("basketball_nba", season = "2024")
 | `pa_sports()` | List available sports |
 | `pa_odds()` | Game odds across books, The Odds API v4 event shape |
 | `pa_props()` | Player props as a flat over/under quote table |
-| `pa_historical()` | Historical odds snapshot at a timestamp |
+| `pa_historical()` | Available archived game odds for a UTC game date |
 | `pa_closing_odds()` | Historical closing lines, including prop closes |
 | `pa_hold()` | Calculate quoted overround for one complete market |
 | `pa_devig()` | Remove the vig: multiplicative, additive, or power |
