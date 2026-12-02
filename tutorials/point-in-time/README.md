@@ -52,7 +52,7 @@ The same pattern applies to delayed sensor readings and corrections to operation
 
 Download [test_replay.R](test_replay.R) alongside the script, then run `Rscript test_replay.R` from that directory. The tests shuffle arrival order, append a conflicting observation, replay an exact cutoff and verify that a delayed message cannot reopen a withdrawn quote. Missing clock values and receipt times before the source update raise an error under the example’s clock assumptions.
 
-To try the same checks on your own R integration, [install the documented R client](https://jacobiusmakes.github.io/parlayapiR/) and check the [historical odds arguments](https://jacobiusmakes.github.io/parlayapiR/reference/pa_historical.html) for the sport and snapshot you need.
+To repeat this replay on a real feed, save each quote's source time and the time your application received it. The R client's [historical odds lookup](https://jacobiusmakes.github.io/parlayapiR/reference/pa_historical.html) returns available archived odds for a UTC game date. Supplying 14:00:04 to that lookup cannot reconstruct the 1.90 price the analyst had received by then.
 
 For work with a real feed, record the two timestamp definitions and the selection identifiers in the [ParlayAPI evaluation lab](https://parlay-api.com/tools/evaluation-lab?utm_source=github&utm_medium=r_tutorial&utm_campaign=point_in_time_replay). ParlayAPI maintains this tutorial. All observations used here are synthetic.
 

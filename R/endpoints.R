@@ -183,23 +183,33 @@ pa_props <- function(sport,
   out
 }
 
-#' Get a historical odds snapshot
+#' Look up archived odds by UTC game date
 #'
-#' Fetches the odds board for a sport as it stood at a past timestamp.
-#' Requires an API key. Available dates vary by dataset and account access.
-#' There is no sandbox equivalent, so this function errors in sandbox
-#' mode.
+#' Fetches available game odds for one sport and game date. Passing a
+#' timestamp selects the date in its first ten characters. To reconstruct
+#' what your application knew at a particular time, use a log that retains
+#' each quote and when your application received it.
+#'
+#' Requires an API key and a date within the plan's historical window.
+#' Check the [archive coverage](https://parlay-api.com/historical-coverage)
+#' for your sport and source before spending credits. Its date span can
+#' contain gaps. The one-region, one-moneyline request below costs 10
+#' credits once billed and can return an empty result.
+#' There is no sandbox equivalent.
 #'
 #' @inheritParams pa_odds
-#' @param date ISO 8601 timestamp string for the snapshot, e.g.
-#'   `"2024-10-19T12:00:00Z"`.
-#' @return Parsed snapshot data.
+#' @param date Character string with the intended UTC game date in
+#'   `YYYY-MM-DD` format. Convert local times to UTC before choosing the date.
+#' @return Parsed archive results with available events, bookmakers, markets
+#'   and outcomes. The result can be empty.
 #' @export
 #' @examples
 #' \dontrun{
-#' snap <- pa_historical(
+#' # Replace the example date with one inside your plan's window.
+#' games <- pa_historical(
 #'   "basketball_nba",
-#'   date = "2024-10-19T12:00:00Z",
+#'   date = "2026-11-29",
+#'   regions = "us",
 #'   markets = "h2h"
 #' )
 #' }
