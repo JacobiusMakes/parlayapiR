@@ -1,3 +1,7 @@
+# parlayapiR 0.1.4
+
+- Installed help for `pa_historical()` now explains how to choose the UTC game date, check coverage and interpret an empty response. Intraday replay requires a separate record of when quotes arrived.
+
 # parlayapiR 0.1.3
 
 - Added `pa_hold()` to measure overround in a complete market using decimal prices, American prices or implied probabilities.
