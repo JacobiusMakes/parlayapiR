@@ -78,6 +78,16 @@ packageVersion("parlayapiR")
 
 This repository supports R 4.1 or later. For development builds, use `pak::pak("JacobiusMakes/parlayapiR")`. The [CRAN submission notes](CRAN.md) track the separate CRAN process.
 
+### Try the package in a browser
+
+Open the [webR console](https://webr.r-wasm.org/latest/) and paste the following. The first line downloads the community WebAssembly package and its dependencies into the browser session. The second runs locally.
+
+```r
+webr::install("parlayapiR", repos = c("https://community.r-multiverse.org", "https://repo.r-wasm.org"))
+parlayapiR::pa_american_to_decimal(150)
+# 2.5
+```
+
 ## Inspect a completed score
 
 Use the [documented R package](https://jacobiusmakes.github.io/parlayapiR/) for this keyless example. The sandbox returns fictional NBA events with team names, scores and a completion flag.
