@@ -50,7 +50,21 @@ for Python 3.9 or later. Unpriced work keeps the total credit estimate unknown.
 
 ## Installation
 
-Install the released source package from the ParlayAPI R repository. Base R reads the package index and uses CRAN for dependencies.
+The released package is available from [R-multiverse Community](https://community.r-multiverse.org/parlayapiR). In R, install it and check one American price locally:
+
+```r
+install.packages(
+  "parlayapiR",
+  repos = c(Community = "https://community.r-multiverse.org",
+            CRAN = "https://cloud.r-project.org"),
+  type = "source"
+)
+packageVersion("parlayapiR")
+parlayapiR::pa_american_to_decimal(150)
+# 2.5
+```
+
+The calculation uses no API key or sports data request. Source installs may require compilation tools for dependencies. You can also use the maintainer's package repository:
 
 ```r
 install.packages(
@@ -63,6 +77,16 @@ packageVersion("parlayapiR")
 ```
 
 This repository supports R 4.1 or later. For development builds, use `pak::pak("JacobiusMakes/parlayapiR")`. The [CRAN submission notes](CRAN.md) track the separate CRAN process.
+
+### Try the package in a browser
+
+Open the [webR console](https://webr.r-wasm.org/latest/) and paste the following. The first line downloads the community WebAssembly package and its dependencies into the browser session. The second runs locally.
+
+```r
+webr::install("parlayapiR", repos = c("https://community.r-multiverse.org", "https://repo.r-wasm.org"))
+parlayapiR::pa_american_to_decimal(150)
+# 2.5
+```
 
 ## Inspect a completed score
 
