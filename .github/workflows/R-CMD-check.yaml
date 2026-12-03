@@ -1,7 +1,6 @@
 # Standard r-lib/actions R CMD check workflow
 # https://github.com/r-lib/actions/tree/v2/examples
-# with one extra step: roxygen2::roxygenise() regenerates man/ before
-# the check, since documentation is authored as roxygen comments.
+# Check the source tree as distributed to package registries.
 on:
   push:
     branches: [main, master]
@@ -72,11 +71,8 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck, any::roxygen2
+          extra-packages: any::rcmdcheck
           needs: check
-
-      - name: Regenerate documentation
-        run: Rscript -e 'roxygen2::roxygenise()'
 
       - uses: r-lib/actions/check-r-package@v2
         with:
