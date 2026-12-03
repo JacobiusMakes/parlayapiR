@@ -1,6 +1,6 @@
 Package: parlayapiR
 Title: Client for the 'ParlayAPI' Sports Odds API
-Version: 0.1.4
+Version: 0.1.5
 Authors@R:
     person("Jacob", "Galperin", , "jgalperi@ramapo.edu", role = c("aut", "cre"))
 Description: Query real-time and historical sports betting odds from the
@@ -14,7 +14,10 @@ Description: Query real-time and historical sports betting odds from the
     Kelly criterion. A sandbox mode runs every example against keyless
     synthetic endpoints, so the package can be tried without an API key.
 License: MIT + file LICENSE
-URL: https://github.com/JacobiusMakes/parlayapiR, https://parlay-api.com
+URL: https://jacobiusmakes.github.io/parlayapiR/,
+    https://github.com/JacobiusMakes/parlayapiR,
+    https://r-multiverse.r-universe.dev/api/packages/parlayapiR,
+    https://parlay-api.com
 BugReports: https://github.com/JacobiusMakes/parlayapiR/issues
 Depends:
     R (>= 4.1)

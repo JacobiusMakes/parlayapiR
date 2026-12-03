@@ -1,3 +1,7 @@
+# parlayapiR 0.1.5
+
+- The package metadata links to the R function reference and the Community registry record, where you can check the version and available builds.
+
 # parlayapiR 0.1.4
 
 - Installed help for `pa_historical()` now explains how to choose the UTC game date, check coverage and interpret an empty response. Intraday replay requires a separate record of when quotes arrived.
