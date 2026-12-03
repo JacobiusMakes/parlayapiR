@@ -17,6 +17,18 @@ Each selection here belongs to the same fictional event, bookmaker, period and m
 
 For a worked example with two games between the same teams, try [choosing the right fixture for a two-sided report](../fixture-report/README.md). An editor has several away prices in hand and must decide which one belongs in the report.
 
+## Replay a CSV from your own system
+
+[Download the local replay kit](https://github.com/JacobiusMakes/parlayapiR/releases/download/decision-log-kit-v1/decision-log-kit.zip). Extract it, open a terminal in the extracted directory and run this command. It uses base R and reads only the local file.
+
+```sh
+Rscript replay-log.R example-log.csv 2026-10-01T14:00:06.049Z
+```
+
+In this fictional final, North’s last known Owls price is **1.90**. Move the cutoff forward one millisecond to `14:00:06.050Z` on the same date and the delayed **2.10** becomes available. South still has its own **1.95** observation. Redirect stdout to a CSV to save the snapshot.
+
+[See the file format and output states](log-guide.md). For your own log, use the nine columns in [example-log.csv](example-log.csv). Keep event ID, bookmaker, market, period and selection separate. Use `h2h`, decimal prices, and UTC source and receipt timestamps ending in `Z` with up to three fractional digits. Leave the price blank on a withdrawal. The output includes only selections observed by the cutoff. A withdrawn or conflicting selection has an empty price. Receipt times must come from your collector. A file containing only final prices cannot establish arrival history.
+
 ## Watch two plausible shortcuts fail
 
 Save the script, start R in that directory, and run these lines. Filtering on source time alone makes the delayed update visible too early.
