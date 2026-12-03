@@ -1,3 +1,7 @@
+# parlayapiR 0.1.6
+
+- Registry and Git source installs now include help for every exported function. Open `?pa_odds` for the current-board arguments or `?pa_historical` for the archive's game-date and credit rules.
+
 # parlayapiR 0.1.5
 
 - The package metadata links to the R function reference and the Community registry record, where you can check the version and available builds.

@@ -26,8 +26,8 @@ jobs:
         shell: Rscript {0}
         run: |
           roxygen2::roxygenise()
-          # A clean checkout has no man/ directory. Resolve cross-links after all topics exist.
-          roxygen2::roxygenise()
+          changes <- system2("git", c("status", "--porcelain", "--untracked-files=all", "--", "man", "NAMESPACE"), stdout = TRUE)
+          if (length(changes)) stop("Regenerate and commit the R help before release:\n", paste(changes, collapse = "\n"))
           pkgdown::build_site(examples = FALSE, new_process = FALSE, install = FALSE)
           exports <- getNamespaceExports("parlayapiR")
           reference <- paste(readLines("docs/reference/index.html"), collapse = "\n")
@@ -72,7 +72,8 @@ jobs:
           stopifnot(isTRUE(all.equal(result$decimal_price, c(21/11, 191/100))))
           stopifnot(isTRUE(all.equal(result$implied_percent, c(1100/21, 10000/191))))
           help_topics <- names(tools::Rd_db("parlayapiR", lib.loc = lib))
-          stopifnot("pa_odds.Rd" %in% help_topics, "pa_sandbox.Rd" %in% help_topics)
+          expected_topics <- paste0(getNamespaceExports("parlayapiR"), ".Rd")
+          stopifnot(all(expected_topics %in% help_topics), "parlayapiR-package.Rd" %in% help_topics)
           historical <- tools::Rd_db("parlayapiR", lib.loc = lib)[["pa_historical.Rd"]]
           rendered <- paste(capture.output(tools::Rd2txt(historical)), collapse = " ")
           help_text <- gsub("[[:space:]]+", " ", rendered)
