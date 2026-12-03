@@ -23,8 +23,25 @@ read_log <- function(file) {
   if (!file.exists(file) || dir.exists(file)) stop("Choose a local CSV file.")
   columns <- c("event_id", "book", "market", "period", "selection",
                "updated_utc", "received_utc", "state", "decimal_price")
-  rows <- read.csv(file, colClasses = "character", na.strings = character(),
-                   check.names = FALSE, fill = FALSE, row.names = NULL, fileEncoding = "UTF-8")
+  lines <- readLines(file, warn = FALSE, encoding = "UTF-8")
+  if (!length(lines)) stop("The CSV needs a header.")
+  lines[1L] <- sub("^\ufeff", "", lines[1L])
+  # read.csv can silently discard the final row when a quoted field is cut off.
+  quotes <- nchar(lines) - nchar(gsub('"', "", lines, fixed = TRUE))
+  ends <- which(cumsum(as.double(quotes)) %% 2 == 0)
+  if (!length(ends) || tail(ends, 1L) != length(lines)) stop("An input CSV quote is unclosed.")
+  starts <- c(1L, head(ends, -1L) + 1L)
+  records <- lines[ends]
+  for (i in which(ends != starts))
+    records[i] <- paste(lines[starts[i]:ends[i]], collapse = "\n")
+  records <- records[nzchar(records)]
+  field <- '(?:"(?:[^"]|"")*"|[^",\\r\\n]*)'
+  pattern <- paste0("^", field, "(?:,", field, "){", length(columns) - 1L, "}$")
+  if (!length(records) || any(!grepl(pattern, records, perl = TRUE)))
+    stop("Each CSV record needs nine fields with valid CSV quoting.")
+  rows <- read.csv(text = lines, colClasses = "character", na.strings = character(),
+                   check.names = FALSE, fill = FALSE, row.names = NULL)
+  if (nrow(rows) != length(records) - 1L) stop("The CSV reader did not recover every record.")
   if (anyDuplicated(names(rows)) || !setequal(names(rows), columns))
     stop("Use the nine named columns from example-log.csv.")
   for (field in columns[1:5]) {
