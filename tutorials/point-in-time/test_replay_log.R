@@ -36,3 +36,17 @@ wrong <- base; wrong$market[1] <- "spreads"; stopifnot(bad(run(wrong)))
 wrong <- base; wrong$decimal_price[1] <- "NA"; stopifnot(bad(run(wrong)))
 stopifnot(bad(run(base[, -1L])))
 cat("Cutoff, identity, withdrawal, conflict, ordering and input checks passed.\n")
+
+header <- paste(names(base), collapse = ",")
+raw_input <- function(text) {
+  tmp <- tempfile()
+  on.exit(unlink(tmp))
+  writeBin(charToRaw(text), tmp)
+  replay_file(tmp, "2026-10-01T14:00:06.050Z")
+}
+stopifnot(bad(raw_input(paste0(header, '\n"unclosed identity'))))
+first <- paste(unlist(base[1, ], use.names = FALSE), collapse = ",")
+stopifnot(bad(raw_input(paste0(header, "\n", sub("1.90$", '"1.90', first)))),
+          nrow(raw_input(paste0(header, "\n", first))) == 1L)
+quoted <- base[1, ]; quoted$selection <- 'Harbor "Owls", North\nCourt'
+stopifnot(run(quoted)$selection == quoted$selection)

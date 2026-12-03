@@ -19,7 +19,7 @@ For a worked example with two games between the same teams, try [choosing the ri
 
 ## Replay a CSV from your own system
 
-[Download the local replay kit](https://github.com/JacobiusMakes/parlayapiR/releases/download/decision-log-kit-v1/decision-log-kit.zip). Extract it, open a terminal in the extracted directory and run this command. It uses base R and reads only the local file.
+[Download the local replay kit](https://github.com/JacobiusMakes/parlayapiR/releases/download/decision-log-kit-v1.1/decision-log-kit.zip). Extract it, open a terminal in the extracted directory and run this command. It uses base R and reads only the local file.
 
 ```sh
 Rscript replay-log.R example-log.csv 2026-10-01T14:00:06.049Z
