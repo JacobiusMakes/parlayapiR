@@ -14,7 +14,8 @@ example_log <- function() {
   )
 }
 
-quote_at <- function(log, stream, cutoff) {
+quote_at <- function(log, stream, cutoff, clock = c("received", "updated")) {
+  clock <- match.arg(clock)
   stopifnot(is.data.frame(log),
             all(c("stream", "updated", "received", "state", "price") %in% names(log)),
             is.character(stream), length(stream) == 1L, !is.na(stream), nzchar(stream),
@@ -28,7 +29,7 @@ quote_at <- function(log, stream, cutoff) {
   stopifnot(all(is.finite(log$price[quoted]) & log$price[quoted] > 1),
             all(is.na(log$price[!quoted])))
 
-  known <- log[log$stream == stream & log$received <= cutoff, , drop = FALSE]
+  known <- log[log$stream == stream & log[[clock]] <= cutoff, , drop = FALSE]
   result <- data.frame(stream = stream, cutoff = cutoff, state = "unseen",
                        updated = as.POSIXct(NA_real_, origin = "1970-01-01", tz = "UTC"),
                        price = NA_real_, stringsAsFactors = FALSE)

@@ -26,4 +26,13 @@ bad$received[1] <- bad$updated[1] - 1
 stopifnot(inherits(try(at(4, bad), silent = TRUE), "try-error"))
 bad$received[1] <- as.POSIXct(NA)
 stopifnot(inherits(try(at(4, bad), silent = TRUE), "try-error"))
+# Filtering by source time is a retrospective view. Receipt time is the default.
+from_source <- function(s, rows = log) quote_at(rows, "home", example_start() + s, clock = "updated")
+stopifnot(from_source(0)$state == "unseen", from_source(4)$price == 2.10,
+          at(8)$price == 2.10, from_source(8)$state == "withdrawn",
+          at(10)$state == "withdrawn", from_source(10)$price == 1.97,
+          from_source(6)$price == at(6)$price, from_source(7)$price == 2.10,
+          from_source(9)$state == at(9)$state, from_source(11)$price == at(11)$price,
+          from_source(4, conflicting)$state == "conflict",
+          is.na(from_source(4, conflicting)$price))
 cat("Point-in-time replay checks passed.\n")
