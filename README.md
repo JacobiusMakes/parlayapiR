@@ -21,8 +21,8 @@ and the request cost before using your key.
 ## Start with an offline tutorial
 
 [Rebuild what was known at a decision time](tutorials/point-in-time/README.md)
-replays late observations and withdrawals using base R. Try six cutoffs in
-your browser or run the same example offline.
+compares the price a backtest would assign with the quote the analyst had received.
+Try eight cutoffs in your browser, inspect the [illustrated timeline](https://jacobiusmakes.github.io/parlayapi-notebooks/point-in-time-replay/#compare-eight-decision-times), or run the fictional replay offline.
 
 [Choose the right fixture for a two-sided report](tutorials/fixture-report/README.md)
 uses two games between the same teams. Download the base-R exercise to see
