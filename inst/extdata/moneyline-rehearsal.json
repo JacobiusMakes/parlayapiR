@@ -1,0 +1,89 @@
+[
+  {
+    "id": "rehearsal-2",
+    "sport_key": "basketball_nba",
+    "commence_time": "2026-10-03T23:00:00Z",
+    "away_team": "Owls",
+    "home_team": "Comets",
+    "bookmakers": [
+      {
+        "key": "north",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Owls",
+                "price": 180
+              },
+              {
+                "name": "Comets",
+                "price": -210
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rehearsal-1",
+    "sport_key": "basketball_nba",
+    "commence_time": "2026-10-01T23:00:00Z",
+    "away_team": "Owls",
+    "home_team": "Comets",
+    "bookmakers": [
+      {
+        "key": "north",
+        "markets": [
+          {
+            "key": "spreads",
+            "outcomes": [
+              {
+                "name": "Owls",
+                "price": -110,
+                "point": 3.5
+              },
+              {
+                "name": "Comets",
+                "price": -110,
+                "point": -3.5
+              }
+            ]
+          },
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Comets",
+                "price": -110
+              },
+              {
+                "name": "Owls",
+                "price": -110
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "south",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Owls",
+                "price": -125
+              },
+              {
+                "name": "Comets",
+                "price": 105
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

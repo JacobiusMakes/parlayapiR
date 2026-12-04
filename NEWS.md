@@ -1,3 +1,7 @@
+# parlayapiR 0.1.8
+
+- The line-shopping article now runs offline on a packaged basketball fixture. It matches the event, market and outcome before comparing two books, and explicitly requests American prices in the optional account example.
+
 # parlayapiR 0.1.7
 
 - The package listing and help distinguish keyless fictional examples from archive requests. The two archive functions explain when sandbox mode stops a request.

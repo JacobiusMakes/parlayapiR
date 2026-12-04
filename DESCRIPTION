@@ -1,6 +1,6 @@
 Package: parlayapiR
 Title: Client for the 'ParlayAPI' Sports Odds API
-Version: 0.1.7
+Version: 0.1.8
 Authors@R:
     person("Jacob", "Galperin", , "jgalperi@ramapo.edu", role = c("aut", "cre"))
 Description: Query real-time and historical sports betting odds from the
