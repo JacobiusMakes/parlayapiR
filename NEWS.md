@@ -1,3 +1,7 @@
+# parlayapiR 0.1.7
+
+- The package listing and help distinguish keyless fictional examples from archive requests. The two archive functions explain when sandbox mode stops a request.
+
 # parlayapiR 0.1.6
 
 - Registry and Git source installs now include help for every exported function. Open `?pa_odds` for the current-board arguments or `?pa_historical` for the archive's game-date and credit rules.

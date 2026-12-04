@@ -13,10 +13,10 @@ and do not establish a profitable betting strategy.
 
 [Browse the searchable R function reference](https://jacobiusmakes.github.io/parlayapiR/reference/index.html) for package arguments, return values and examples.
 
-Built for the R modeling community: everything returns plain data
-frames, the math functions are pure R with no network dependency, and the
-sandbox provides keyless examples for current odds, scores and props.
-Archive requests require a key.
+Try a fictional board with `pa_odds("nba", sandbox = TRUE)`. The sandbox
+also provides sports, scores and player props. Price calculations run locally.
+For historical odds or closing lines, check your account’s archive access
+and the request cost before using your key.
 
 ## Start with an offline tutorial
 
