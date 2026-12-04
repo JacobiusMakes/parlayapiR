@@ -13,10 +13,9 @@ pa_sandbox(enable = TRUE)
 Invisibly, the previous value of the toggle.
 }
 \description{
-In sandbox mode, \code{\link[=pa_sports]{pa_sports()}}, \code{\link[=pa_odds]{pa_odds()}}, and \code{\link[=pa_props]{pa_props()}} are
-routed to ParlayAPI's keyless \verb{/v1/sandbox/} endpoints, which serve
-synthetic but structurally identical data. No API key is needed, so
-examples, tests, and the package vignette all run keyless.
+\code{\link[=pa_sports]{pa_sports()}}, \code{\link[=pa_odds]{pa_odds()}}, \code{\link[=pa_scores]{pa_scores()}} and \code{\link[=pa_props]{pa_props()}}
+can retrieve fictional examples without an API key. Use these examples to
+check your parser before making an account-backed request.
 }
 \details{
 Sandbox data notes:

@@ -198,6 +198,9 @@ pa_props <- function(sport,
 #' There is no sandbox equivalent.
 #'
 #' @inheritParams pa_odds
+#' @param sandbox Use `FALSE` for an archive request. With `NULL`, the
+#'   global [pa_sandbox()] setting applies. When sandbox mode is enabled,
+#'   this function stops before making a request.
 #' @param date Character string with the intended UTC game date in
 #'   `YYYY-MM-DD` format. Convert local times to UTC before choosing the date.
 #' @return Parsed archive results with available events, bookmakers, markets
@@ -210,7 +213,8 @@ pa_props <- function(sport,
 #'   "basketball_nba",
 #'   date = "2026-11-29",
 #'   regions = "us",
-#'   markets = "h2h"
+#'   markets = "h2h",
+#'   sandbox = FALSE
 #' )
 #' }
 pa_historical <- function(sport,
@@ -246,6 +250,9 @@ pa_historical <- function(sport,
 #' Requires an API key; errors in sandbox mode.
 #'
 #' @inheritParams pa_odds
+#' @param sandbox Use `FALSE` for an archive request. With `NULL`, the
+#'   global [pa_sandbox()] setting applies. When sandbox mode is enabled,
+#'   this function stops before making a request.
 #' @param season Optional season filter, e.g. `"2023"`.
 #' @param date Optional single date filter (`"YYYY-MM-DD"`).
 #' @param date_from,date_to Optional date range filters.
@@ -258,7 +265,8 @@ pa_historical <- function(sport,
 #'   "basketball_nba",
 #'   markets = "h2h",
 #'   date_from = "2024-01-01",
-#'   date_to = "2024-01-07"
+#'   date_to = "2024-01-07",
+#'   sandbox = FALSE
 #' )
 #' }
 pa_closing_odds <- function(sport,

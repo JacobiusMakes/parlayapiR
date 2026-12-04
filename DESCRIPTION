@@ -1,6 +1,6 @@
 Package: parlayapiR
 Title: Client for the 'ParlayAPI' Sports Odds API
-Version: 0.1.6
+Version: 0.1.7
 Authors@R:
     person("Jacob", "Galperin", , "jgalperi@ramapo.edu", role = c("aut", "cre"))
 Description: Query real-time and historical sports betting odds from the
@@ -11,8 +11,9 @@ Description: Query real-time and historical sports betting odds from the
     props, retrieving historical and closing lines, removing the
     bookmaker margin from quoted prices ('devigging') by the
     multiplicative, additive, or power method, and sizing bets with the
-    Kelly criterion. A sandbox mode runs every example against keyless
-    synthetic endpoints, so the package can be tried without an API key.
+    Kelly criterion. Explore fictional sports, game odds, scores and player
+    props in the keyless sandbox, or run price calculations locally.
+    Historical odds and closing lines require an API key and archive access.
 License: MIT + file LICENSE
 URL: https://jacobiusmakes.github.io/parlayapiR/,
     https://github.com/JacobiusMakes/parlayapiR,

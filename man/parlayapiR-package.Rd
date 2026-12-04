@@ -14,8 +14,7 @@ the official Python SDK (\verb{pip install parlay-api}):
 \itemize{
 \item \code{\link[=pa_sports]{pa_sports()}} lists available sports.
 \item \code{\link[=pa_odds]{pa_odds()}} fetches game odds (moneyline, spreads, totals) across
-sportsbooks in the same event shape used by The Odds API v4, so
-existing parsing code carries over.
+sportsbooks, with bookmakers, markets and outcomes nested under each event.
 \item \code{\link[=pa_props]{pa_props()}} fetches player props as a flat data frame of paired
 over/under quotes.
 \item \code{\link[=pa_historical]{pa_historical()}} and \code{\link[=pa_closing_odds]{pa_closing_odds()}} retrieve game-date
@@ -26,9 +25,9 @@ prices by the multiplicative, additive, or power method.
 }
 
 Authentication uses the \code{PARLAY_API_KEY} environment variable or
-\code{\link[=pa_auth]{pa_auth()}}. Without a key, enable \code{\link[=pa_sandbox]{pa_sandbox()}} mode: every request
-is routed to keyless synthetic endpoints with the same response
-shapes, so all examples and the vignette run without signing up.
+\code{\link[=pa_auth]{pa_auth()}}. Use the keyless sandbox to explore fictional sports, odds,
+scores and player props. Price calculations run locally. Historical odds
+and closing lines require an API key and archive access.
 }
 \seealso{
 Useful links:

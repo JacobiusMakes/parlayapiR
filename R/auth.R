@@ -44,10 +44,9 @@ pa_auth <- function(key = NULL) {
 
 #' Toggle sandbox mode
 #'
-#' In sandbox mode, [pa_sports()], [pa_odds()], and [pa_props()] are
-#' routed to ParlayAPI's keyless `/v1/sandbox/` endpoints, which serve
-#' synthetic but structurally identical data. No API key is needed, so
-#' examples, tests, and the package vignette all run keyless.
+#' [pa_sports()], [pa_odds()], [pa_scores()] and [pa_props()]
+#' can retrieve fictional examples without an API key. Use these examples to
+#' check your parser before making an account-backed request.
 #'
 #' Sandbox data notes:
 #' * Prices are always returned in American format, whatever

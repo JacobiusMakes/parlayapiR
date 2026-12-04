@@ -6,8 +6,7 @@
 #'
 #' * [pa_sports()] lists available sports.
 #' * [pa_odds()] fetches game odds (moneyline, spreads, totals) across
-#'   sportsbooks in the same event shape used by The Odds API v4, so
-#'   existing parsing code carries over.
+#'   sportsbooks, with bookmakers, markets and outcomes nested under each event.
 #' * [pa_props()] fetches player props as a flat data frame of paired
 #'   over/under quotes.
 #' * [pa_historical()] and [pa_closing_odds()] retrieve game-date
@@ -17,9 +16,9 @@
 #' * [pa_kelly()] sizes a bet with the Kelly criterion.
 #'
 #' Authentication uses the `PARLAY_API_KEY` environment variable or
-#' [pa_auth()]. Without a key, enable [pa_sandbox()] mode: every request
-#' is routed to keyless synthetic endpoints with the same response
-#' shapes, so all examples and the vignette run without signing up.
+#' [pa_auth()]. Use the keyless sandbox to explore fictional sports, odds,
+#' scores and player props. Price calculations run locally. Historical odds
+#' and closing lines require an API key and archive access.
 #'
 #' @importFrom stats uniroot
 #' @keywords internal

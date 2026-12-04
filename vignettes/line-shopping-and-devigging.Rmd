@@ -32,8 +32,8 @@ library(parlayapiR)
 
 ## 1. Pull a board of odds
 
-Sandbox mode serves synthetic but structurally identical data from
-`/v1/sandbox/` endpoints. Prices come back in American format.
+This example requests fictional NBA events from the keyless sandbox.
+Each quoted price uses American odds.
 
 ```{r}
 events <- pa_odds("basketball_nba", markets = "h2h", sandbox = TRUE)

@@ -29,9 +29,9 @@ Character vectors are collapsed with commas.}
 
 \item{odds_format}{\code{"decimal"} or \code{"american"}.}
 
-\item{sandbox}{Logical or \code{NULL}. \code{TRUE} uses the keyless sandbox
-endpoint, \code{FALSE} the live endpoint, \code{NULL} (default) defers to the
-global \code{\link[=pa_sandbox]{pa_sandbox()}} toggle.}
+\item{sandbox}{Use \code{FALSE} for an archive request. With \code{NULL}, the
+global \code{\link[=pa_sandbox]{pa_sandbox()}} setting applies. When sandbox mode is enabled,
+this function stops before making a request.}
 }
 \value{
 Parsed archive results with available events, bookmakers, markets
@@ -58,7 +58,8 @@ games <- pa_historical(
   "basketball_nba",
   date = "2026-11-29",
   regions = "us",
-  markets = "h2h"
+  markets = "h2h",
+  sandbox = FALSE
 )
 }
 }
