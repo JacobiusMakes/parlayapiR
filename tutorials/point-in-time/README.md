@@ -17,6 +17,8 @@ Each selection here belongs to the same fictional event, bookmaker, period and m
 
 For a worked example with two games between the same teams, try [choosing the right fixture for a two-sided report](../fixture-report/README.md). An editor has several away prices in hand and must decide which one belongs in the report.
 
+To follow new exercises and changes to the tools behind them, [import the sports data reading list](https://jacobiusmakes.github.io/parlayapi-notebooks/sports-data-reading-desk/) or subscribe to [Field Notes alone](https://jacobiusmakes.github.io/parlayapi-notebooks/field-notes.atom.xml).
+
 ## Replay a CSV from your own system
 
 [Download the local replay kit](https://github.com/JacobiusMakes/parlayapiR/releases/download/decision-log-kit-v1.1/decision-log-kit.zip). Extract it, open a terminal in the extracted directory and run this command. It uses base R and reads only the local file.
