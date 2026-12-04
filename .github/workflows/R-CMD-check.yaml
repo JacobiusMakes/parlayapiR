@@ -50,6 +50,8 @@ jobs:
           Rscript replay.R
           Rscript test_replay.R
           Rscript test_replay_log.R
+          Rscript test_compare_books.R
+          Rscript compare-books.R example-log.csv 2026-10-01T14:00:06.049Z 6000 fictional-final game "Harbor Owls" north south
           Rscript replay-log.R example-log.csv 2026-10-01T14:00:06.050Z
 
       - name: Check fixture report and offline command

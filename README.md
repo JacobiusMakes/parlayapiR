@@ -23,6 +23,7 @@ and the request cost before using your key.
 [Rebuild what was known at a decision time](tutorials/point-in-time/README.md)
 compares the price a backtest would assign with the quote the analyst had received.
 Try eight cutoffs in your browser, inspect the [illustrated timeline](https://jacobiusmakes.github.io/parlayapi-notebooks/point-in-time-replay/#compare-eight-decision-times), or run the fictional replay offline.
+For two bookmakers, [compare the recorded prices at one cutoff](https://github.com/JacobiusMakes/parlayapiR/blob/main/tutorials/point-in-time/compare-books.md) and see when a withdrawal or a source-age limit rules out the comparison.
 
 [Choose the right fixture for a two-sided report](tutorials/fixture-report/README.md)
 uses two games between the same teams. Download the base-R exercise to see

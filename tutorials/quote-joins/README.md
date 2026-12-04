@@ -50,6 +50,8 @@ good[c("line", "decimal_price_left", "decimal_price_right")]
 
 The two matching handicaps now produce two rows. The synthetic -3.5 selection pairs 1.91 with 1.95; the -4.5 selection pairs 2.08 with 2.12. Changing a display name does not break the match because display names are not keys.
 
+Matching the selection is the first step. For a moneyline example using source and receipt times, [compare two bookmakers at one decision time](../point-in-time/compare-books.md). A delayed price changes which book offered the higher recorded quote a millisecond later.
+
 ## Make ambiguity an error
 
 `validate_spread_quotes()` rejects missing identifiers, missing or nonfinite spread lines, invalid decimal prices, and repeated complete keys. Even two duplicate rows with identical prices fail: silently choosing one would conceal an upstream snapshot problem.

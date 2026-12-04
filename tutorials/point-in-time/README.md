@@ -41,6 +41,10 @@ In this fictional final, North’s last known Owls price is **1.90**. Move the c
 
 [See the file format and output states](log-guide.md). For your own log, use the nine columns in [example-log.csv](example-log.csv). Keep event ID, bookmaker, market, period and selection separate. Use `h2h`, decimal prices, and UTC source and receipt timestamps ending in `Z` with up to three fractional digits. Leave the price blank on a withdrawal. The output includes only selections observed by the cutoff. A withdrawn or conflicting selection has an empty price. Receipt times must come from your collector. A file containing only final prices cannot establish arrival history.
 
+## Compare two books at the same deadline
+
+[Run the two-book replay](compare-books.md) on the same fictional final. At 14:00:06.049 South leads with 1.95. One millisecond later North leads with 2.10. Tighten the source-age limit or move past the withdrawal to see when a comparison becomes unavailable.
+
 ## Watch two plausible shortcuts fail
 
 Save the script, start R in that directory, and run these lines. Filtering on source time alone makes the delayed update visible too early.
