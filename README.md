@@ -178,7 +178,9 @@ Passing a timestamp still selects its first ten characters for the game-date loo
 | `pa_implied_prob()`, `pa_american_to_decimal()`, `pa_decimal_to_american()` | Odds conversions |
 | `pa_auth()`, `pa_sandbox()` | Key management and sandbox toggle |
 
-The vignette walks through a full workflow on sandbox data:
+[Compare two fictional basketball books in R](https://community.r-multiverse.org/parlayapiR/doc/line-shopping-and-devigging.html). The Comets are −110 at North and +105 at South. Use the four moneyline quotes bundled with the package to find the best price for each team, then see how changing your win estimate from 50% to 48% changes the expected return. The exercise runs offline after installation. The last section includes an optional, metered request for current NBA odds.
+
+To open the vignette from an installed copy of version 0.1.8:
 
 ```r
 vignette("line-shopping-and-devigging", package = "parlayapiR")
