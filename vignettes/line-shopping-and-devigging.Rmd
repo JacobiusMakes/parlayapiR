@@ -7,157 +7,103 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
+```{r, include=FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
-# The whole vignette runs against ParlayAPI's keyless sandbox
-# endpoints. If this machine is offline (or the API is unreachable),
-# skip evaluation so the package still builds cleanly.
-can_run <- requireNamespace("curl", quietly = TRUE) &&
-  curl::has_internet() &&
-  tryCatch(
-    nrow(parlayapiR::pa_sports(sandbox = TRUE)) > 0,
-    error = function(e) FALSE
-  )
-knitr::opts_chunk$set(eval = can_run)
 ```
 
-This vignette compares prices and removes the bookmaker margin
-(the "vig") using `parlayapiR` and keyless synthetic sandbox endpoints.
-It demonstrates calculations, not a tested profitable strategy. Keep
-market definitions and outcomes aligned before comparing real quotes.
+The Comets are playing the Owls. North lists the Comets at **−110** and South lists them at **+105**. Which book offers the higher payout for the same outcome? What would you need to believe about the Comets to take that price?
 
-```{r setup}
+The package includes both fictional books' quotes at one observation time. You can run the exercise offline after installation. A second game between the same teams and a point spread sit in the file alongside the moneyline.
+
+## Find the right game and market
+
+```{r}
 library(parlayapiR)
+fixture <- system.file("extdata", "moneyline-rehearsal.json",
+                       package = "parlayapiR", mustWork = TRUE)
+games <- jsonlite::fromJSON(fixture)
+game <- games[games$id == "rehearsal-1", ]
+stopifnot(nrow(game) == 1L)
+game[, c("id", "commence_time", "away_team", "home_team")]
 ```
 
-## 1. Pull a board of odds
-
-This example requests fictional NBA events from the keyless sandbox.
-Each quoted price uses American odds.
+Each book has a list of markets. Select the full-game moneyline (`h2h`) by key. North lists its spread first. South lists the two moneyline outcomes in the opposite order.
 
 ```{r}
-events <- pa_odds("basketball_nba", markets = "h2h", sandbox = TRUE)
-events[, c("home_team", "away_team", "commence_time")]
-```
-
-Each event carries a `bookmakers` list-column in the same shape used
-by The Odds API v4: bookmakers, then markets, then outcomes.
-
-## 2. Flatten to one row per quote
-
-```{r}
-quotes <- do.call(rbind, lapply(seq_len(nrow(events)), function(i) {
-  ev <- events[i, ]
-  books <- ev$bookmakers[[1]]
-  do.call(rbind, lapply(seq_len(nrow(books)), function(b) {
-    mkt <- books$markets[[b]][1, ]
-    outs <- mkt$outcomes[[1]]
-    data.frame(
-      event = paste(ev$away_team, "at", ev$home_team),
-      book = books$key[b],
-      outcome = outs$name,
-      american = outs$price
-    )
-  }))
+books <- game$bookmakers[[1]]
+teams <- c(game$home_team, game$away_team)
+quotes <- do.call(rbind, lapply(seq_len(nrow(books)), function(i) {
+  markets <- books$markets[[i]]
+  market <- markets[markets$key == "h2h", ]
+  stopifnot(nrow(market) == 1L)
+  sides <- market$outcomes[[1]]
+  stopifnot(nrow(sides) == 2L, setequal(sides$name, teams))
+  data.frame(book = books$key[i], team = sides$name, american = sides$price)
 }))
 quotes$decimal <- pa_american_to_decimal(quotes$american)
-head(quotes)
+quotes
 ```
 
-## 3. Line shopping: the best price per outcome
+## Compare the offers
 
-For this single-market sandbox example, find the highest decimal price
-for each outcome. With real data, first check exact event, market, period
-and line identity; matching team names alone is insufficient:
+Take the greatest decimal price for each team. Joining the maximum back to the quotes retains every book in the event of a tie.
 
 ```{r}
-best <- aggregate(decimal ~ event + outcome, data = quotes, FUN = max)
-names(best)[3] <- "best_decimal"
-best <- merge(
-  best,
-  quotes,
-  by.x = c("event", "outcome", "best_decimal"),
-  by.y = c("event", "outcome", "decimal")
-)
-best[, c("event", "outcome", "book", "best_decimal")]
+maxima <- aggregate(decimal ~ team, quotes, max)
+best <- merge(maxima, quotes, by = c("team", "decimal"))
+best[, c("team", "book", "american", "decimal")]
 ```
 
-## 4. Devig a reference book to get fair probabilities
+South offers **2.05** on the Comets. North offers about **1.91** on the Owls. At South's price, a winning one-unit Comets wager would return 2.05 units including the stake.
 
-A quoted -110 / -110 market implies 52.4% for each side, which sums
-to 104.8%: the extra 4.8% is the margin. `pa_devig()` removes it.
-Here we devig one book's two-way market three ways:
+## Remove one book's margin
+
+Use both sides from the same book as a reference. At −110 on each side, North's implied probabilities add up to about 104.76%. The excess above 100% is the overround. The multiplicative method divides each implied probability by their sum.
 
 ```{r}
-ev1 <- quotes[quotes$event == quotes$event[1], ]
-ref <- ev1[ev1$book == ev1$book[1], ]
-ref
-
-pa_devig(ref$american, odds_format = "american")
-pa_devig(ref$american, odds_format = "american", method = "additive")
-pa_devig(ref$american, odds_format = "american", method = "power")
+north <- quotes[quotes$book == "north", ]
+pa_hold(north$american, odds_format = "american")
+fair <- pa_devig(north$american, odds_format = "american")
+reference <- data.frame(team = north$team, estimate = fair$fair_prob)
+reference
 ```
 
-The multiplicative method scales everything by the same factor. The
-power method shrinks long shots harder, which better matches the
-favorite-longshot bias in real markets. For two-way markets near even
-money the three methods agree closely.
+Both estimates are 50% because North priced the two sides equally. You can compare the additive and power methods by passing `method = "additive"` or `method = "power"` to `pa_devig()`. A probability inferred from one book is a modeling assumption.
 
-## 5. Edge: fair probability versus the best available price
-
-An edge exists when the best shopped price implies a lower probability
-than your fair estimate:
+## Test the assumption
 
 ```{r}
-fair <- pa_devig(ref$american, odds_format = "american", method = "power")
-comp <- data.frame(
-  outcome = ref$outcome,
-  fair_prob = fair$fair_prob,
-  best_decimal = best$best_decimal[match(
-    paste(ev1$event[1], ref$outcome),
-    paste(best$event, best$outcome)
-  )]
-)
-comp$edge <- comp$fair_prob * comp$best_decimal - 1
-comp
+comets_price <- maxima$decimal[maxima$team == "Comets"]
+north_estimate <- reference$estimate[reference$team == "Comets"]
+estimate <- c(north_estimate, 0.48)
+data.frame(estimate,
+           expected_net_units = round(estimate * comets_price - 1, 3),
+           quarter_kelly_fraction = round(pa_kelly(estimate, comets_price,
+                                                   fraction = 0.25), 4))
 ```
 
-A positive `edge` means the price exceeds the threshold implied by
-this particular probability estimate. It does not establish that the
-estimate is accurate or that a wager has positive expected value.
+At 50%, the estimated net return on one unit is +0.025 units. At 48%, it falls to −0.016. The break-even probability is `1 / 2.05`, about 48.78%. The last column shows how sensitive fractional Kelly is to that assumption. These two scenarios use invented prices and establish no betting advantage.
 
-## 6. Size the bet with the Kelly criterion
+## Inspect a current basketball board
 
-```{r}
-plays <- comp[comp$edge > 0, ]
-if (nrow(plays)) {
-  plays$stake <- pa_kelly(
-    prob = plays$fair_prob,
-    odds = plays$best_decimal,
-    fraction = 0.25,
-    bankroll = 1000
-  )
+[Open the public NBA preview](https://parlay-api.com/try) to inspect a small current sample without a key. Check the event ID, teams, book, market, priced outcome and available update time before comparing offers. An empty result tells you only what that request returned.
+
+For a metered account request, [open signup](https://parlay-api.com/signup?utm_source=r_package&utm_medium=vignette&utm_campaign=r_moneyline_report) and set `PARLAY_API_KEY` privately in your environment. Run the following code when you want to request the NBA moneyline board against your allowance. The explicit `odds_format` requests the units used in the exercise.
+
+```{r, eval=FALSE}
+if (!nzchar(trimws(Sys.getenv("PARLAY_API_KEY")))) {
+  stop("Set PARLAY_API_KEY in your private environment first.")
 }
-plays
+board <- pa_odds("basketball_nba", markets = "h2h", odds_format = "american",
+                 sandbox = FALSE)
+fields <- c("id", "away_team", "home_team")
+if (identical(board, list())) {
+  message("This request returned no events.")
+} else if (is.data.frame(board) && all(fields %in% names(board))) {
+  head(board[, fields, drop = FALSE])
+} else {
+  stop("Expected an array of events with IDs and team names.")
+}
 ```
 
-The fraction here is an illustrative input. Kelly sizing is sensitive
-to probability error; this example is not a staking recommendation.
-
-## Going live
-
-Everything above works identically against live data. Get a free key
-(1,000 credits per month, no card required) at
-[parlay-api.com](https://parlay-api.com), then:
-
-```{r, eval = FALSE}
-pa_auth("your-api-key")
-events <- pa_odds("basketball_nba", markets = "h2h,spreads,totals")
-props <- pa_props("basketball_nba", markets = "player_points")
-closes <- pa_closing_odds("basketball_nba", season = "2024")
-```
-
-Historical odds reach back to 2005, and closing lines include more
-than 30 million player prop closes since 2022, which makes
-`pa_closing_odds()` the natural calibration target for any model you
-backtest in R.
+Books and outcomes can be absent in a real response. For archive evaluation, check [historical coverage](https://parlay-api.com/historical-coverage), the desired sport and date, and your plan's access before making a keyed historical request.
