@@ -42,7 +42,9 @@ snapshot <- capture_nba_preview()
 row <- preview_log_row(first_moneyline_quote(snapshot))
 local_log <- tempfile(fileext = ".csv")
 write.csv(row, local_log, row.names = FALSE)
-replay_file(local_log, row$received_utc)
+before <- utc_text(parse_utc(row$received_utc) - 0.001)
+replay_file(local_log, before)           # zero rows
+replay_file(local_log, row$received_utc) # one quoted selection
 ```
 
 If the first identifiable priced selection has no usable market timestamp, keep the raw observation for inspection. The adapter needs that timestamp and its receipt, both in the CSV time format above. The separate bookmaker timestamp cannot substitute for the market timestamp. Rows use `nba_preview_unspecified` as their scope because the preview does not identify a period or settlement rule.

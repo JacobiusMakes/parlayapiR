@@ -91,7 +91,9 @@ source("replay-log.R")
 row <- preview_log_row(first_moneyline_quote(snapshot))
 local_log <- tempfile(fileext = ".csv")
 write.csv(row, local_log, row.names = FALSE)
-replay_file(local_log, row$received_utc)
+before <- utc_text(parse_utc(row$received_utc) - 0.001)
+replay_file(local_log, before)           # zero rows
+replay_file(local_log, row$received_utc) # one quoted selection
 ```
 
 The output preserves the event, bookmaker, team and receipt time. It converts the American price to decimal and uses the market update clock. If that clock is missing, the adapter stops. The preview does not identify the period or settlement rule, so its rows use the separate label `nba_preview_unspecified`. Keep them apart from observations whose period or overtime rule you have verified. One sample establishes one observation.
