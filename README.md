@@ -100,8 +100,8 @@ if (nrow(finals)) finals$scores[[1]]
 
 ## Quickstart, no key needed
 
-Sandbox mode routes requests to keyless `/v1/sandbox/` endpoints that
-serve synthetic but structurally identical data:
+These examples list fictional sports and inspect game odds and player props
+from the keyless sandbox.
 
 ```r
 library(parlayapiR)
