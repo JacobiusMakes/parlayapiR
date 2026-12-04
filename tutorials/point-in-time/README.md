@@ -21,7 +21,7 @@ To follow new exercises and changes to the tools behind them, [import the sports
 
 ## Replay a CSV from your own system
 
-[Download the local replay kit](https://github.com/JacobiusMakes/parlayapiR/releases/download/decision-log-kit-v1.1/decision-log-kit.zip). Extract it, open a terminal in the extracted directory and run this command. It uses base R and reads only the local file.
+[Download the local replay kit](https://github.com/JacobiusMakes/parlayapiR/releases/download/decision-log-kit-v1.2/decision-log-kit.zip). Extract it, open a terminal in the extracted directory and run this command. It uses base R and reads only the local file.
 
 ```sh
 Rscript replay-log.R example-log.csv 2026-10-01T14:00:06.049Z
@@ -81,11 +81,28 @@ That call downloads one public NBA sample and records your UTC clock when the do
 
 Use `snapshot$board` to inspect the original parsed fields. A single observation gives you a starting record. Measuring a change requires another observation of the same selection. If the request fails or is rate limited, leave the count unknown and respect any retry instructions.
 
+### Replay the exact moment your sample arrived
+
+[Download the replay kit with the preview adapter](https://github.com/JacobiusMakes/parlayapiR/releases/download/decision-log-kit-v1.2/decision-log-kit.zip) and extract the files together. From that directory, use the same `snapshot` you captured above. These steps make no further API calls.
+
+```r
+source("replay.R")
+source("replay-log.R")
+row <- preview_log_row(first_moneyline_quote(snapshot))
+local_log <- tempfile(fileext = ".csv")
+write.csv(row, local_log, row.names = FALSE)
+before <- utc_text(parse_utc(row$received_utc) - 0.001)
+replay_file(local_log, before)           # zero rows
+replay_file(local_log, row$received_utc) # one quoted selection
+```
+
+The output preserves the event, bookmaker, team and receipt time. It converts the American price to decimal and uses the market update clock. If that clock is missing, the adapter stops. The preview does not identify the period or settlement rule, so its rows use the separate label `nba_preview_unspecified`. Keep them apart from observations whose period or overtime rule you have verified. One sample establishes one observation.
+
 For a larger integration, [read the authenticated request examples](https://parlay-api.com/docs?utm_source=github&utm_medium=r_tutorial&utm_campaign=point_in_time_replay&utm_content=first_observation).
 
 To repeat this replay on a real feed, save each quote's source time and the time your application received it. The R client's [historical odds lookup](https://jacobiusmakes.github.io/parlayapiR/reference/pa_historical.html) returns available archived odds for a UTC game date. Supplying 14:00:04 to that lookup cannot reconstruct the 1.90 price the analyst had received by then.
 
-For work with a real feed, record the two timestamp definitions and the selection identifiers in the [ParlayAPI evaluation lab](https://parlay-api.com/tools/evaluation-lab?utm_source=github&utm_medium=r_tutorial&utm_campaign=point_in_time_replay). ParlayAPI maintains this tutorial. All observations used here are synthetic.
+For work with a real feed, record the two timestamp definitions and the selection identifiers in the [ParlayAPI evaluation lab](https://parlay-api.com/tools/evaluation-lab?utm_source=github&utm_medium=r_tutorial&utm_campaign=point_in_time_replay). ParlayAPI maintains this tutorial. The six teaching messages are fictional. The optional capture reads the public NBA preview.
 
 [interactive]: https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAGwEsAjAJykYE8AKAZwAtaJWAlAB0InIgFdGBOOyFhGcVNSitsc3AAJqRAlGoaAvBoAqWAKoBRYRBHaA5hoA8AWg1wAHrCVwA%2BvfbW4rROrgBm1EEAJgAKUHYyIhoapHGcACQwUHxcpKzUcIYacpnuzgDutJGk3IgALAAcCjAA3JmMdnyIAExNGlDipETNqFCRkXx2iAAMGgCMTeqJSRrcs7JgAOq8BNwaAI7iROQro32MjLQAbnCRAPxyArhLSajrWIrKrH0aobQEpLQSHoVkR4M5yLANDASHA8nw4BgNABZIjXZLcAqROAEWicQEQZK0eDJIgaThwAplba7VAXaTogpQaDUVicUgnSIaBTSK43DAPJ4E5bMcZEABCA0GonW5OIEEi6iKYAAItjcfjCcT2GZjABhYR4Z7LY0mpI7Ih-OCcQrk0gAOVgVvYBHYU00tU0ADZNAB2TQATk0s1mjyNpvDEcjLygbLgU3Ws1q0ymiEVLrkUymioztWzYCmnrzUx9Rf9eeDDwEoaFUZN5Py-xuhQ9Gj4dAgBSMpks1eN3C67AABixaFBnHRroPCnJUEQ6ORFeR3KQAPIDVADdZMzhlOCMRVt%2BGFbtWXvLV5L1frzdyDxKJlQAEkA8QdudkzmU%2BCvsAZnWSKtTg4itLlsTgXlOXoL5qkxNU8RITU4AFI0UnofI11IDdSC3c4rj0TgHiWaxrHJRhrkYEIfnECB-nxdg%2BCwzQJEwgZNHJTh4IgAQNBAJYCAGIhQlCSiFCgWjrnYDwvHyHw2RYbDuIAaj6TgMD4ch4kYeiICwtJZRISIqyWBROHEah2RcUCxIBCSDiOXxH3YexNDkbhQSQvANH4wYhICIyhWY3Tt13CjLIUeU92MDxsN4msuREq0zIUo1aGE9hGD0lJjgMIw5Ds8gFTAbiFFISQIC4Wl1NCdYAAl3I0SrpEQDQAFIMC6UJFQyxq4H841Uo0dLMsfTtcrACpqkiZgyhsIrQNKxhyrkOriXyylaEm6bZusY05DtUk3NWw5jm5cDrkKpYAF8do0QKBjSO9lGgJ8CTCigsUYKLl3YWLjR3Dadm03T9Plb8TQzORpzAYwMS0IgHDlFI%2BGtZRyAotbVI0faOw5M4LnOjQqQodFcQ0LEcU4wmYyhUYEUWOKkjkXMwChmGCi6DBZhmcRUEiEaqetAhRIKvp2UTZNph-REAEl2RYfGQNIMpSRByJrSgUI0ZJ61yfVEh%2BUNBmlULFmxrZjQOa5jQeb5455d5a0pP%2BFlRYZLyBKEvp5Vba0ICIMo3DoDo0Lpw3TTkEtTaVABBMm4E%2BJtZgweoAFYoUA4CNAAK3ENk8YgmXSGtMRJHpG3%2BdJucPvRJk3ct7neZGg2wd2sAyyjuRzZLqR1s2uAA5g-ZjoRDRdXl1gJgtzmZlCIhGDKFhOWVszOT4a4yC9vpLiyZQQ4aulQ5b5Y5ArDvodh7v6VxUymygDQOwDta%2Bk1vc3Ym7gpqgBfqANo0buupYd1SBpHttvag1o3oRU%2BlAEOP0jSMH9hA1w9hgD2DSKdCCTgjDeUEtVR4GgAC6RpbZQAwKEZg8B2AAGV47YheoUBBZR0hslEjAI%2BtYzCNxFkYWejBMjYUYekcuBUXJgBajVRALUkSSKoYuAAXlDHUupkJG0jO8HkBMeFz34elRB6CwIQVEeIyR0iWqyM8qQBRY0lEqNrMaKhWV3yCOGuQTQ0QD4ML0T1f%2BmhxgdCLoULomhoBQ0ACgEhEICXREDwPgrBo7oHYEENie5yLWDwGAXIqAEDIEvGAS6uBwDQHgFQBQ95VA4HwIjCgpAqAAGINCxxYXASElRqmpVoCBGEPxaDLkkHATQ9AiBEAANaZGGXuTQbRxmkE0Fki4RBORMk5PWOh%2BJ%2BQQHqdHag%2BgiD0FItvF61o%2BDazcJ4GA3gzgFDXtUvkJgiQgRYAUJR6ypLnJknJRgFkwjUVoiQAIKkMDRBXFQ6WAANf46wuhTC6J6ZwXNnBTFmHMJMmZkzyMUXqCJIhXneD8PDSioQfkvX%2Bb9ZIMxLI4veSkT5AQlgkLIRQhIcUmmQmwesQ6HlRFfxUHmDlvL3L8vgIKjyZ4kjCKbEYUgMxlIulmJoIJGgfzys0PUIMUxRWgQ0RKslGgZXsAVUqjQ3oNB%2Bg0IGOYIYj5yWyl5dYa1CqiPtXmJ1nk8rDwdUqd%2Bn8ZrOvdbY88Hi2VJ39G6OYydQ31yDMnFOmg7TRx8KJagPgo3%2Bh9BqlhExODR04AAMWsnPa0Rgc3RwADJUIsEREQUSbAQDWj4R8BKiV0WcmSUgrDNA4KEtxUlbIiCoFSn7bCuIMD0vIY6Jy8MNURj0NQZ0Mo23NJgHmcVHq5AYPOnma1nKlQ9QeK1PgLV76Ok4BOuwVZ2HhmHTsFg1k9w5FYfg-IEA7DVHvYu7iOU5gls0AAQmHdAN9sB8EQDkderSLKYBTsvRADEFwi7Og9qEURQKQXgtIAKLQFAX3cAQz5UIH6jCzG-T7MhfANoyE7fhi9po%2BCwY2ietBK7kPArBf8DDtG9z0dPforVkRmOobY0VajJoZ30VUr8CA5HuMrvPX0bZYnSOSfINx9dNxz1hnDKJtBqnOQAD4jCMa4Wp39TJWBxu4xBqDppRMgbAxZhdQH8Fafhi4goLUD22rdfZVd40Nofy2pWYT-VVIQHEPAOk3HvE3XtZRNBW7DBjRdUsXt-bQiDvYKJ4dEmpNoJ6sAe1BDuIADI4Z2DSHlgrGhdNzCsyJ%2BT-6oCRYPsAH9BWqzWCWMMv2M1Yvw1QS5iDCXW2sI0CV7TBiCaOGwYhzQviEGoEKMWstFgiFChMklSio7GWAZgDaBzbD3Z4cKJRtijiobUXJBQemdjawrsKDGQFLG0PsDjQm5pSamIXA6ASMasxU1TARbMQH6LrGYqExpm7xoeqFFe4m5Nw3M3Zrzf8Ati3S3lpugNdgP6ICMPYF1-2XFipwAWuVdb5kOtrcSuZNId3LIlHx91iAtOjOGSWKjK0XyNAE5msAHnzO7ufvJ8ApjGg5t9rR8t1bSQt1IOtpJg4MgOdsmAOmMAW68y7qKoVpYWPcf%2BxyCNTg3FqtEe7fA6nwD4uWTkHKcIfx0NgAt6T9Klv-7GUt65yisvXMe9MjT6Hlkfe7qp-79DkSRAiCx5wVkGAIBjsoQRjQUwS3m6FPYSilLfD%2BBuqUz4sW0BKA4C6UNLZjWmvNcGfBhKaLEuNzxI0dbHIttcgKzyWfZLUoUrqsk-8bqVTIOwSIRAMC6Hk4wegfA%2BOgTKfgxhcfj2S4x1WkQ6TMnZIydFPJBCgA
 

@@ -50,3 +50,41 @@ stopifnot(bad(raw_input(paste0(header, "\n", sub("1.90$", '"1.90', first)))),
           nrow(raw_input(paste0(header, "\n", first))) == 1L)
 quoted <- base[1, ]; quoted$selection <- 'Harbor "Owls", North\nCourt'
 stopifnot(run(quoted)$selection == quoted$selection)
+
+quote <- data.frame(event_id = "007", bookmaker = "sample", market = "h2h",
+                    outcome = "Harbor", american_price = -125,
+                    market_updated_raw = "2026-10-01T14:00:01Z",
+                    book_updated_raw = "2026-10-01T14:00:02Z",
+                    response_received_utc = "2026-10-01T14:00:06.050Z",
+                    stringsAsFactors = FALSE)
+row <- preview_log_row(quote)
+stopifnot(identical(names(row), names(base)), row$decimal_price == 1.8,
+          row$period == "nba_preview_unspecified", row$event_id == "007",
+          row$updated_utc == quote$market_updated_raw, row$received_utc == quote$response_received_utc,
+          nrow(run(row, "2026-10-01T14:00:06.049Z")) == 0L)
+at_receipt <- run(row, row$received_utc)
+stopifnot(at_receipt$event_id == "007", at_receipt$selection == quote$outcome,
+          at_receipt$book == quote$bookmaker, at_receipt$state == "quoted",
+          at_receipt$decimal_price == row$decimal_price)
+for (price in c(100, -100, 150)) {
+  q <- quote
+  q$american_price <- price
+  stopifnot(preview_log_row(q)$decimal_price == if (price == 150) 2.5 else 2)
+}
+for (price in list(0, -99, NA_real_, Inf, "105")) {
+  q <- quote
+  q$american_price <- price
+  stopifnot(bad(preview_log_row(q)))
+}
+for (field in c("market_updated_raw", "response_received_utc", "event_id", "outcome")) {
+  q <- quote
+  q[[field]] <- NA_character_
+  stopifnot(bad(preview_log_row(q)))
+}
+q <- quote
+q$market_updated_raw <- "2026-10-01T15:00:00Z"
+stopifnot(bad(preview_log_row(q)), bad(preview_log_row(NULL)),
+          bad(preview_log_row(rbind(quote, quote))))
+q <- quote
+q$market_updated_raw <- "2026-10-01T14:00:04.0123Z"
+stopifnot(bad(preview_log_row(q)))

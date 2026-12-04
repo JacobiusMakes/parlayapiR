@@ -19,6 +19,33 @@ utc_text <- function(x) {
   paste0(format(seconds, "%Y-%m-%dT%H:%M:%S", tz = "UTC"), sprintf(".%03dZ", as.integer(ms %% 1000)))
 }
 
+# Adapt the one-row result of capture-preview.R's first_moneyline_quote().
+preview_log_row <- function(quote) {
+  fields <- c("event_id", "bookmaker", "market", "outcome", "american_price",
+              "market_updated_raw", "response_received_utc")
+  if (!is.data.frame(quote) || nrow(quote) != 1L || !all(fields %in% names(quote)))
+    stop("Choose one identifiable priced team from the public NBA preview.")
+  for (field in setdiff(fields, "american_price")) {
+    x <- quote[[field]]
+    if (!is.character(x) || length(x) != 1L || is.na(x) || !nzchar(trimws(x)))
+      stop("The preview quote is missing ", field, ". Keep the original observation.")
+  }
+  price <- quote$american_price
+  if (!identical(quote$market, "h2h") || !is.numeric(price) ||
+      length(price) != 1L || !is.finite(price) || abs(price) < 100)
+    stop("Expected a moneyline selection with a valid American price.")
+  updated <- parse_utc(quote$market_updated_raw)
+  received <- parse_utc(quote$response_received_utc)
+  if (received < updated) stop("The receipt precedes its market update. Check both clocks.")
+  decimal <- if (price > 0) 1 + price / 100 else 1 + 100 / abs(price)
+  if (!is.finite(decimal) || decimal <= 1) stop("The decimal price cannot be represented.")
+  # This endpoint supplies no period or settlement field. Keep its rows separate.
+  data.frame(event_id = quote$event_id, book = quote$bookmaker, market = quote$market,
+             period = "nba_preview_unspecified", selection = quote$outcome,
+             updated_utc = quote$market_updated_raw, received_utc = quote$response_received_utc,
+             state = "quoted", decimal_price = decimal, stringsAsFactors = FALSE)
+}
+
 read_log <- function(file) {
   if (!file.exists(file) || dir.exists(file)) stop("Choose a local CSV file.")
   columns <- c("event_id", "book", "market", "period", "selection",
