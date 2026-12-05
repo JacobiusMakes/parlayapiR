@@ -2,7 +2,7 @@
 
 At 14:00:04, an analyst records the home team's price as **1.90**. The archive later shows a **2.10** update stamped 14:00:03. Was 1.90 a mistake? Check when the update arrived. The analyst received it at 14:00:06, two seconds after the decision. Giving the analyst 2.10 in a backtest introduces look-ahead bias.
 
-[Compare the two clocks at eight decision times in your browser][interactive]. The interactive version loads R and Shiny in your browser and uses the six fictional messages below. For the offline version, download [replay.R](replay.R) and run `Rscript replay.R` with base R.
+[Compare the two clocks at eight decision times in your browser][interactive]. The interactive version loads R and Shiny in your browser and uses the six fictional messages below. [Read the twelve-second report](https://jacobiusmakes.github.io/parlayapiR/clock-report/) to see how long the two histories disagreed. It opens without starting R. To reproduce both columns at all eight decision times, [download the report project](https://jacobiusmakes.github.io/parlayapiR/clock-report/project.zip), extract it and run `Rscript replay.R` in that directory with base R.
 
 | Selection | Source updated (UTC) | Received (UTC) | Decimal price |
 |---|---|---|---:|

@@ -33,6 +33,9 @@ jobs:
           reference <- paste(readLines("docs/reference/index.html"), collapse = "\n")
           stopifnot(all(vapply(exports, function(name) grepl(name, reference, fixed = TRUE), logical(1))))
           stopifnot(file.exists("docs/sitemap.xml"), file.exists("docs/reference/pa_odds.html"))
+      - name: Render and check the decision-clock report
+        working-directory: tutorials/point-in-time
+        run: Rscript build-clock-report.R ../../docs/clock-report
       - name: Build and install the documented source package
         id: source-package
         run: |

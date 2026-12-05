@@ -35,4 +35,25 @@ stopifnot(from_source(0)$state == "unseen", from_source(4)$price == 2.10,
           from_source(9)$state == at(9)$state, from_source(11)$price == at(11)$price,
           from_source(4, conflicting)$state == "conflict",
           is.na(from_source(4, conflicting)$price))
+
+# Counting deliberately selected cutoffs and measuring elapsed time answer
+# different questions. Verify the half-open windows and the two input clocks.
+t0 <- example_start()
+times <- t0 + c(0, 4, 6, 7, 8, 9, 10, 11)
+decisions <- compare_clocks(log, "home", times)
+stopifnot(identical(decisions$cutoff[decisions$different], t0 + c(4, 8, 10)),
+          identical(decisions$source_state[decisions$different], c("quoted", "withdrawn", "quoted")),
+          identical(decisions$price[decisions$different], c(1.90, 2.10, NA_real_)))
+windows <- clock_intervals(log, "home", t0, t0 + 12)
+stopifnot(all(windows$seconds > 0), sum(windows$seconds) == 12,
+          sum(windows$seconds[windows$different]) == 7,
+          identical(windows, clock_intervals(log[nrow(log):1, ], "home", t0, t0 + 12)))
+price_difference <- windows$different & windows$state == "quoted" & windows$source_state == "quoted"
+stopifnot(sum(windows$seconds[price_difference]) == 4)
+clipped <- clock_intervals(log, "home", t0 + 5.75, t0 + 6.25)
+stopifnot(identical(clipped$seconds, c(0.25, 0.25)),
+          identical(clipped$different, c(TRUE, FALSE)))
+missing <- clock_intervals(log, "unknown", t0, t0 + 2)
+stopifnot(nrow(missing) == 1L, !missing$different, missing$seconds == 2)
+stopifnot(inherits(try(clock_intervals(log, "home", t0, t0), silent = TRUE), "try-error"))
 cat("Point-in-time replay checks passed.\n")

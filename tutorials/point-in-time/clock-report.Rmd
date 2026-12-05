@@ -1,0 +1,83 @@
+---
+title: "How long did the basketball backtest see a different price?"
+lang: en
+output:
+  html_document:
+    theme: null
+    highlight: null
+    mathjax: null
+    self_contained: true
+header-includes:
+  - '<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapiR/clock-report/" />'
+params:
+  start_second: 0
+  end_second: 12
+---
+
+<style>
+body { box-sizing: border-box; max-width: 48rem; margin: 2rem auto 5rem; padding: 0 1.25rem; background: #fffdf9; color: #182a30; font: 1.06rem/1.55 "Atkinson Hyperlegible Next", Arial, sans-serif; }
+h1, h2 { line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+h2 { margin-top: 2rem; }
+a { color: #155b70; text-underline-offset: .16em; }
+.result { border-left: .25rem solid #b9572a; padding: .45rem 1rem; background: #f5eee3; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .45rem .55rem; border-bottom: 1px solid #cbd5d4; }
+th { vertical-align: bottom; }
+caption { text-align: left; margin-bottom: .5rem; font-weight: 600; }
+pre { overflow-x: auto; background: #edf2f2; padding: .75rem; }
+@media(max-width: 460px) { th, td { padding: .35rem .2rem; } table { font-size: .91rem; } }
+</style>
+
+```{r setup, include=FALSE}
+source("replay.R", local = TRUE)
+t0 <- example_start()
+start <- params$start_second
+end <- params$end_second
+stopifnot(is.numeric(start), is.numeric(end), length(start) == 1L,
+          length(end) == 1L, is.finite(start), is.finite(end),
+          start == floor(start), end == floor(end), 0 <= start, start < end, end <= 12)
+intervals <- clock_intervals(example_log(), "home", t0 + start, t0 + end)
+disagreement <- sum(intervals$seconds[intervals$different])
+fmt <- function(state, price) {
+  labels <- c(unseen = "Unseen", withdrawn = "Withdrawn", conflict = "Conflict")
+  ifelse(state == "quoted", sprintf("%.2f", price), unname(labels[state]))
+}
+```
+
+At 14:00:04 in a fictional basketball game, the analyst had decimal odds of **1.90** on the home team. A later archive search turns up **2.10** with a timestamp of 14:00:03. That update reached the analyst at 14:00:06. A backtest that uses it two seconds earlier gives the analyst a price they had yet to see.
+
+::: {.result}
+From second **`r start`** up to second **`r end`**, the two histories disagreed for **`r disagreement` `r if (disagreement == 1) "second" else "seconds"`** of the **`r end - start`-second window**. A disagreement means the quoted prices differed or the two clocks gave different availability states.
+:::
+
+## Follow the home moneyline
+
+Times below are seconds after 14:00:00 UTC. Each row starts when its first second begins and ends just before the next boundary. A newly arrived message can leave the displayed price unchanged if a newer source update is already known.
+
+```{r intervals-table, echo=FALSE, results='asis'}
+display <- data.frame(
+  Interval = paste(as.numeric(difftime(intervals$cutoff, t0, units = "secs")),
+                   as.numeric(difftime(intervals$end, t0, units = "secs")), sep = "–"),
+  Analyst = fmt(intervals$state, intervals$price),
+  Archive = fmt(intervals$source_state, intervals$source_price),
+  Seconds = intervals$seconds
+)
+knitr::kable(display, format = "html", row.names = FALSE,
+             col.names = c("Seconds", "Analyst received", "Source clock", "Duration (s)"),
+             caption = "Home-team quote history in the selected window")
+```
+
+Look at seconds 8–9 in the full log. The source withdrew the quote at second 8. For one more second, the analyst’s last received update still showed 2.10. The log records what the analyst could see. It cannot tell us whether a sportsbook would have accepted a bet.
+
+## Reproduce the report
+
+[Download the R Markdown project and the full twelve-second CSV](https://jacobiusmakes.github.io/parlayapiR/clock-report/project.zip). Extract the ZIP and open a terminal in that directory. Run `Rscript replay.R` with base R to see both clocks at eight selected decision times. Three of those eight decisions differ. The elapsed-time table counts how long each difference lasted.
+
+To change the report window, run the following in R with **rmarkdown**, **knitr** and **Pandoc** installed. It renders a local HTML file. In the window from second 8 up to second 9, the two histories disagree for the entire second.
+
+```r
+rmarkdown::render("clock-report.Rmd", params = list(start_second = 8, end_second = 9))
+```
+
+[Inspect a public NBA odds sample](https://parlay-api.com/try?utm_source=r_reference&utm_medium=rmarkdown_report&utm_campaign=decision_clock_seconds). To repeat the exercise with your own observations, save the reported market time and record the UTC time your client received each response. A single snapshot cannot reconstruct earlier receipts.

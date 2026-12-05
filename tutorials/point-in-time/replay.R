@@ -47,10 +47,38 @@ quote_at <- function(log, stream, cutoff, clock = c("received", "updated")) {
   result
 }
 
-if (sys.nframe() == 0L) {
-  log <- example_log()
-  replay <- lapply(c(0, 4, 6, 7, 9, 11), function(s) {
-    quote_at(log, "home", example_start() + s)
+# Keep the original receipt-based columns and add the retrospective result.
+compare_clocks <- function(log, stream, cutoffs) {
+  stopifnot(inherits(cutoffs, "POSIXct"), length(cutoffs) > 0L)
+  rows <- lapply(seq_along(cutoffs), function(i) {
+    received <- quote_at(log, stream, cutoffs[i])
+    source <- quote_at(log, stream, cutoffs[i], clock = "updated")
+    received$source_state <- source$state
+    received$source_updated <- source$updated
+    received$source_price <- source$price
+    received$different <- received$state != source$state ||
+      (received$state == "quoted" && received$price != source$price)
+    received
   })
-  print(do.call(rbind, replay), row.names = FALSE)
+  do.call(rbind, rows)
+}
+
+# Neither view changes between source or receipt timestamps for this stream.
+# Evaluate the left edge of every interval; the end of the window is excluded.
+clock_intervals <- function(log, stream, start, end) {
+  stopifnot(inherits(start, "POSIXct"), inherits(end, "POSIXct"),
+            length(start) == 1L, length(end) == 1L,
+            is.finite(start), is.finite(end), end > start)
+  selected <- log[log$stream == stream, , drop = FALSE]
+  changes <- c(selected$updated, selected$received)
+  bounds <- sort(unique(c(start, changes[changes > start & changes < end], end)))
+  rows <- compare_clocks(log, stream, head(bounds, -1L))
+  rows$end <- tail(bounds, -1L)
+  rows$seconds <- as.numeric(difftime(rows$end, rows$cutoff, units = "secs"))
+  rows
+}
+
+if (sys.nframe() == 0L) {
+  times <- example_start() + c(0, 4, 6, 7, 8, 9, 10, 11)
+  print(compare_clocks(example_log(), "home", times), row.names = FALSE)
 }
