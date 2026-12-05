@@ -26,7 +26,18 @@ build_report <- function(destination) {
               length(xml2::xml_find_all(html, "//table/tbody/tr")) == row_count)
   }
   render("clock-report.Rmd", destination)
-  check_render(file.path(destination, "index.html"), "7 seconds of the 12-second window", nrow(csv))
+  # Add the public address after Pandoc makes the HTML self-contained. A reader's
+  # locally rendered report can use a different window and needs no canonical URL.
+  url <- "https://jacobiusmakes.github.io/parlayapiR/clock-report/"
+  published <- file.path(destination, "index.html")
+  lines <- readLines(published, warn = FALSE, encoding = "UTF-8")
+  close_head <- which(trimws(lines) == "</head>")
+  stopifnot(length(close_head) == 1L)
+  canonical <- sprintf('<link rel="canonical" href="%s" />', url)
+  writeLines(append(lines, canonical, after = close_head - 1L), published, useBytes = TRUE)
+  links <- xml2::xml_find_all(xml2::read_html(published), "//head/link[@rel='canonical']")
+  stopifnot(identical(xml2::xml_attr(links, "href"), url))
+  check_render(published, "7 seconds of the 12-second window", nrow(csv))
   stage <- tempfile()
   dir.create(stage)
   on.exit(unlink(stage, recursive = TRUE), add = TRUE)
@@ -49,7 +60,6 @@ build_report <- function(destination) {
 
   sitemap <- file.path(dirname(destination), "sitemap.xml")
   xml <- xml2::read_xml(sitemap)
-  url <- "https://jacobiusmakes.github.io/parlayapiR/clock-report/"
   locate <- function(x) xml2::xml_text(xml2::xml_find_all(x, "//*[local-name()='loc']"))
   before <- locate(xml)
   if (!url %in% before) {
