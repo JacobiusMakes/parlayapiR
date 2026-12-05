@@ -28,7 +28,8 @@ both <- decision_changes(tmp, before, after)
 stopifnot(both$after_state[1] == "conflict", is.na(both$after_price[1]))
 html <- paste(render_changes(both, before, after, "change-report.html"), collapse = "\n")
 stopifnot(grepl('&lt;Harbor &amp; "Owls"&gt;', html, fixed = TRUE),
-          !grepl("<Harbor", html, fixed = TRUE), !grepl("project.zip", html, fixed = TRUE))
+          !grepl("<Harbor", html, fixed = TRUE), !grepl("project.zip", html, fixed = TRUE),
+          !grepl('rel="canonical"', html, fixed = TRUE))
 # These identities would collide if their fields were joined with a separator.
 log <- log[c(1L, 2L), ]
 log$event_id <- c("A|B", "A")

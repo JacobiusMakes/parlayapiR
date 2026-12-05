@@ -2,6 +2,7 @@
 source("replay.R")
 source("replay-log.R")
 source("change-report.R")
+source("register-report.R")
 args <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(args) == 1L)
 dir.create(args[1L], recursive = TRUE, showWarnings = FALSE)
@@ -18,3 +19,5 @@ archive <- file.path(dest, "project.zip")
 if (file.exists(archive)) unlink(archive)
 stopifnot(utils::zip(archive, files, flags = "-qX") == 0L)
 stopifnot(setequal(utils::unzip(archive, list = TRUE)$Name, files))
+register_report(file.path(dirname(dest), "sitemap.xml"),
+                "https://jacobiusmakes.github.io/parlayapiR/decision-changes/")

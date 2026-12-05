@@ -72,6 +72,7 @@ render_changes <- function(rows, before_utc, after_utc, template, example = FALS
   text <- readLines(template, warn = FALSE, encoding = "UTF-8")
   # Expand complete marker lines. User text is inserted only as escaped text.
   slots <- list(
+    "<!-- canonical -->" = if (example) '<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapiR/decision-changes/">' else character(),
     "<!-- intro -->" = if (example)
       "<p>Fictional basketball final. North received a new Harbor Owls price exactly at the second cutoff. South still had 1.95 on the same team.</p>" else
       "<p>Selections are matched by event, book, market, period and outcome. Only observations received by each cutoff are eligible.</p>",

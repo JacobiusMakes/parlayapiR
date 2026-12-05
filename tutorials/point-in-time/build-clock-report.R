@@ -3,6 +3,7 @@ build_report <- function(destination) {
   dir.create(destination, showWarnings = FALSE, recursive = TRUE)
   destination <- normalizePath(destination, mustWork = TRUE)
   source("replay.R", local = TRUE)
+  source("register-report.R", local = TRUE)
   t0 <- example_start()
   intervals <- clock_intervals(example_log(), "home", t0, t0 + 12)
   utc <- function(x) format(x, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
@@ -58,17 +59,7 @@ build_report <- function(destination) {
          params = list(start_second = 8, end_second = 9))
   check_render(file.path(extracted, "index.html"), "1 second of the 1-second window", 1L)
 
-  sitemap <- file.path(dirname(destination), "sitemap.xml")
-  xml <- xml2::read_xml(sitemap)
-  locate <- function(x) xml2::xml_text(xml2::xml_find_all(x, "//*[local-name()='loc']"))
-  before <- locate(xml)
-  if (!url %in% before) {
-    node <- xml2::xml_add_child(xml2::xml_root(xml), "url")
-    xml2::xml_add_child(node, "loc", url)
-    xml2::write_xml(xml, sitemap)
-  }
-  after <- locate(xml2::read_xml(sitemap))
-  stopifnot(identical(after[after != url], before[before != url]), sum(after == url) == 1L)
+  register_report(file.path(dirname(destination), "sitemap.xml"), url)
 }
 
 args <- commandArgs(trailingOnly = TRUE)
