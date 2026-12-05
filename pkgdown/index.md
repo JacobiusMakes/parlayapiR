@@ -2,6 +2,10 @@
 
 Start with a reproducible example or look up the inputs and return value of a function in the [R package reference](reference/index.html).
 
+## How long did a basketball backtest see a different price?
+
+In a twelve-second fictional log, a withdrawal and two delayed prices change what the analyst could have known. [Read the worked quote history](clock-report/) or [download the editable R Markdown report](clock-report/project.zip).
+
 ## Which price was known at the decision time?
 
 At 14:00:04 an analyst had seen a price of 1.90. A 2.10 update stamped 14:00:03 reached the analyst at 14:00:06. Use the six-message fictional log to find when each price became available. You can run the tutorial in base R or in your browser.
