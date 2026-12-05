@@ -44,6 +44,14 @@ jobs:
           Rscript tutorials/quote-joins/odds_join.R
           Rscript tutorials/quote-joins/test_odds_join.R
 
+      - name: Check the downloadable NFL kicker project
+        run: |
+          unzip -q tutorials/nfl-kicker-joins.zip -d "$RUNNER_TEMP/kicker-project"
+          diff -r tutorials/nfl-kicker-joins "$RUNNER_TEMP/kicker-project/nfl-kicker-joins"
+          cd "$RUNNER_TEMP/kicker-project/nfl-kicker-joins"
+          Rscript lesson.R
+          Rscript test_lesson.R
+
       - name: Check point-in-time replay tutorial
         working-directory: tutorials/point-in-time
         run: |

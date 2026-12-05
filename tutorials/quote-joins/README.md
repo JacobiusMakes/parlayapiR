@@ -6,6 +6,8 @@ A join can succeed technically and still create comparisons that make no sense. 
 
 This is a data identity problem before it is a calculation problem. The same mistake appears when joining product variants, laboratory measurements, or repeated survey responses using an incomplete identifier.
 
+[Try the join with real NFL results](../nfl-kicker-joins/README.md). A join that starts with recorded PAT attempts drops 49 team-games from the 2025 regular season. The downloadable RStudio project includes both input tables.
+
 ## Reproduce the mistake
 
 Save [odds_join.R](odds_join.R) and [test_odds_join.R](test_odds_join.R) together. Run:
