@@ -68,6 +68,10 @@ arrived$price[which.max(arrived$received)]  # 1.85
 quote_at(log, "home", cutoff)$price         # 2.10
 ```
 
+## Choose the games your backtest counts
+
+Once you have matched prices at the cutoff, check which games survive the outcome join. [Rebuild the 2025 NFL kicker sample in base R](../nfl-kicker-joins/README.md). The Raiders won their finale 14–12, yet neither team appears in a table of players who attempted an extra point.
+
 ## Apply the two clocks in order
 
 1. Keep messages for the selection whose receipt time is at or before the decision. If the set is empty, return `unseen`.

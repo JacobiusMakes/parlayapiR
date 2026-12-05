@@ -37,6 +37,8 @@ Featured as a Highlight in [R Weekly 2026-W38](https://rweekly.org/2026-W38.html
 The tutorial includes a next step for checking your own books, markets and
 request budget before selecting a paid plan.
 
+[Where did 49 NFL team-games go?](https://github.com/JacobiusMakes/parlayapiR/tree/main/tutorials/nfl-kicker-joins) Compare two ways of counting teams that made an extra point. The offline RStudio project includes the 2025 game and kicker tables.
+
 ## Plan the first private request
 
 Use the free [API workload planner](https://parlay-api.com/tools/api-workload?utm_source=github&utm_medium=r_readme&utm_campaign=request-planning)
