@@ -33,6 +33,11 @@ jobs:
           reference <- paste(readLines("docs/reference/index.html"), collapse = "\n")
           stopifnot(all(vapply(exports, function(name) grepl(name, reference, fixed = TRUE), logical(1))))
           stopifnot(file.exists("docs/sitemap.xml"), file.exists("docs/reference/pa_odds.html"))
+          article <- xml2::read_html("docs/articles/scoring-basketball-forecasts.html")
+          cells <- xml2::xml_text(xml2::xml_find_all(article, "//table//td"))
+          stopifnot(all(c("0.2267", "0.2767", "0.2500") %in% cells))
+          downloads <- c("basketball.csv", "score-games.R")
+          stopifnot(all(file.exists(file.path("docs/forecast-audit", downloads))))
       - name: Render and check the decision-clock report
         working-directory: tutorials/point-in-time
         run: Rscript build-clock-report.R ../../docs/clock-report
