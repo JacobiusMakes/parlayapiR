@@ -7,8 +7,6 @@ output:
     highlight: null
     mathjax: null
     self_contained: true
-header-includes:
-  - '<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapiR/clock-report/" />'
 params:
   start_second: 0
   end_second: 12
@@ -71,6 +69,8 @@ knitr::kable(display, format = "html", row.names = FALSE,
 Look at seconds 8–9 in the full log. The source withdrew the quote at second 8. For one more second, the analyst’s last received update still showed 2.10. The log records what the analyst could see. It cannot tell us whether a sportsbook would have accepted a bet.
 
 ## Reproduce the report
+
+[Download the ten intervals as CSV](https://jacobiusmakes.github.io/parlayapiR/clock-report/decision-clock-intervals.csv) to inspect both prices and their UTC boundaries in a spreadsheet.
 
 [Download the R Markdown project and the full twelve-second CSV](https://jacobiusmakes.github.io/parlayapiR/clock-report/project.zip). Extract the ZIP and open a terminal in that directory. Run `Rscript replay.R` with base R to see both clocks at eight selected decision times. Three of those eight decisions differ. The elapsed-time table counts how long each difference lasted.
 
