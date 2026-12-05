@@ -62,6 +62,7 @@ jobs:
           Rscript test_replay.R
           Rscript test_replay_log.R
           Rscript test_compare_books.R
+          Rscript test_compare_window.R
           Rscript test_change_report.R
           Rscript change-report.R example-log.csv 2026-10-01T14:00:06.049Z 2026-10-01T14:00:06.050Z > "$RUNNER_TEMP/change-report.html"
           grep -Fq "1 of 3 selections changed" "$RUNNER_TEMP/change-report.html"

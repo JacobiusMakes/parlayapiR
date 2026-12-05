@@ -21,6 +21,8 @@ Three cutoffs show how a research result changes when the backtest treats a sour
 | 14:00:08 | 2.10 | Withdrawn |
 | 14:00:10 | Withdrawn | 1.97 |
 
+Across [twelve one-second decisions](https://jacobiusmakes.github.io/parlayapiR/two-book-window/), how often could you compare two books on the Owls? Open the worked table and choose a maximum quote age of two, four or five seconds. The downloadable base R project repeats the check on your own log.
+
 The withdrawal took one second to reach the analyst. So did the next quote. Even a message that removes a price can change which decision a backtest would have allowed.
 
 Each selection here belongs to the same fictional event, bookmaker, period and moneyline market. In a real log, identify that entire stream before comparing records. Both clocks in this example share a UTC time base. The receipt timestamp records when the observation became available to this analyst.

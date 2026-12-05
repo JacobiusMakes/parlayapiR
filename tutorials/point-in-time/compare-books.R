@@ -1,6 +1,11 @@
 # Compare the last received moneyline observations for two named books.
 # Source replay.R and replay-log.R first when calling compare_books() in R.
 compare_books <- function(path, cutoff, max_age_ms, event_id, period, selection, book_a, book_b) {
+  compare_snapshot(replay_file(path, cutoff), cutoff, max_age_ms, event_id, period, selection, book_a, book_b)
+}
+
+# A sequence of decisions can reuse a validated local log and replay it at each cutoff.
+compare_snapshot <- function(snapshot, cutoff, max_age_ms, event_id, period, selection, book_a, book_b) {
   identity <- list(event_id, period, selection, book_a, book_b)
   valid_id <- function(x) is.character(x) && length(x) == 1L && !is.na(x) && nzchar(trimws(x))
   if (!all(vapply(identity, valid_id, logical(1))) || book_a == book_b)
@@ -9,7 +14,6 @@ compare_books <- function(path, cutoff, max_age_ms, event_id, period, selection,
       max_age_ms < 0 || max_age_ms != floor(max_age_ms))
     stop("The maximum source age must be a nonnegative whole number of milliseconds.")
 
-  snapshot <- replay_file(path, cutoff)
   matched <- snapshot[snapshot$event_id == event_id & snapshot$market == "h2h" &
                       snapshot$period == period & snapshot$selection == selection, , drop = FALSE]
   books <- c(book_a, book_b)

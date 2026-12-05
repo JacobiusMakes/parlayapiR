@@ -44,6 +44,9 @@ jobs:
       - name: Build the two-deadline report and its offline project
         working-directory: tutorials/point-in-time
         run: Rscript build-change-report.R ../../docs/decision-changes
+      - name: Publish the two-book decision window and its base R project
+        working-directory: tutorials/point-in-time
+        run: Rscript build-window.R ../../docs/two-book-window
       - name: Build and install the documented source package
         id: source-package
         run: |
