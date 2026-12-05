@@ -39,6 +39,9 @@ jobs:
           http-user-agent: ${{ matrix.config.http-user-agent }}
           use-public-rspm: true
 
+      - name: Check the downloadable basketball forecast scorer
+        run: Rscript tutorials/forecast-scores/test_scorer.R
+
       - name: Check offline quote-join tutorial
         run: |
           Rscript tutorials/quote-joins/odds_join.R

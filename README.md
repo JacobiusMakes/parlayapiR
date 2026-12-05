@@ -25,6 +25,8 @@ compares the price a backtest would assign with the quote the analyst had receiv
 Try eight cutoffs in your browser, inspect the [illustrated timeline](https://jacobiusmakes.github.io/parlayapi-notebooks/point-in-time-replay/#compare-eight-decision-times), or run the fictional replay offline.
 For two bookmakers, [compare the recorded prices at one cutoff](https://github.com/JacobiusMakes/parlayapiR/blob/main/tutorials/point-in-time/compare-books.md) and see when a withdrawal or a source-age limit rules out the comparison.
 
+[Score two pregame basketball models](https://jacobiusmakes.github.io/parlayapiR/articles/scoring-basketball-forecasts.html) that both picked eight of twelve winners. Download the fictional games and run the same Brier-score comparison on your own saved forecasts in base R.
+
 [Choose the right fixture for a two-sided report](tutorials/fixture-report/README.md)
 uses two games between the same teams. Download the base-R exercise to see
 which away price the editor could publish at each deadline.
