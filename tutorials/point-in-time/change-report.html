@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Moneyline changes between two deadlines | ParlayAPI</title>
+<meta name="description" content="Compare the prices and quote states known at two UTC decision times. Generate the same local report from your moneyline observation log with base R.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#172d2a;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:50rem;margin:0 auto;padding:clamp(1rem,5vw,3.7rem)}h1,h2,h3,p{margin:0 0 .75rem}
+h1{font:700 clamp(2.3rem,6vw,4rem)/1.02 Georgia,serif;letter-spacing:-.035em;margin:.75rem 0 1.25rem}
+h2{font:700 clamp(1.55rem,3.5vw,2.15rem)/1.15 Georgia,serif;margin:2rem 0 .6rem}
+h3{font:700 1.35rem/1.22 Georgia,serif;margin:0}a{color:#185944;text-underline-offset:.18em}
+.times,.selection dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem; margin:1rem 0 0}
+.times{background:#173f37;color:#fff;padding:1rem 1.2rem;border-top:4px solid #d1a15c}
+dt,small,.identity{font-size:.88rem}.times dt{color:#c8e3d7}dd{margin:0;overflow-wrap:anywhere}
+.times dd,time{font-family:ui-monospace,monospace}.times dd{font-size:.95rem}
+.selection{background:#fff;padding:1.05rem 1.2rem;margin:1rem 0;border:1px solid #c8d3c8;border-left:4px solid #577965;break-inside:avoid}
+.selection header{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.selection header span{color:#305d4a;font-weight:650}.selection h3,.identity,small{overflow-wrap:anywhere}
+.selection dd{font-size:1.3rem;font-weight:700}.identity{color:#42534b;margin:.45rem 0}
+small{display:block;color:#46574c}small time{display:block}.times div,.selection dl div{min-width:0}
+footer{margin-top:2rem;border-top:1px solid #b4c4b7;padding-top:1rem}
+@media(max-width:34rem){.times{grid-template-columns:1fr}.selection{padding:.9rem}.selection dl{gap:.55rem}small time{font-size:.76rem}}
+@media print{body{background:white}main{padding:0;max-width:none}a{color:inherit}}
+</style>
+</head>
+<body><main>
+<p>ParlayAPI · Decision replay</p>
+<h1>Moneyline changes between two deadlines</h1>
+<!-- intro -->
+<!-- times -->
+<!-- count -->
+<p>A difference means the selection first appeared, its quote state changed or its decimal price changed. An unchanged row can have a newer source timestamp. The report compares two snapshots of the file. Changes between those instants can cancel out.</p>
+<!-- selections -->
+<footer>
+<!-- example links -->
+<p><a href="https://github.com/JacobiusMakes/parlayapiR/tree/main/tutorials/point-in-time">Read the replay method</a>. This report uses source updates and your collector’s receipt times.</p>
+</footer>
+</main></body></html>

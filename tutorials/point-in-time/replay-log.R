@@ -90,7 +90,10 @@ read_log <- function(file) {
 replay_file <- function(path, cutoff_text) {
   cutoff <- parse_utc(cutoff_text)
   stopifnot(length(cutoff) == 1L)
-  rows <- read_log(path)
+  replay_rows(read_log(path), cutoff)
+}
+
+replay_rows <- function(rows, cutoff) {
   rows <- rows[rows$received <= cutoff, , drop = FALSE]
   fields <- c("event_id", "book", "market", "period", "selection")
   empty <- rows[FALSE, fields, drop = FALSE]

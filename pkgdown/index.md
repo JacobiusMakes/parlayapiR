@@ -10,6 +10,8 @@ In a twelve-second fictional log, a withdrawal and two delayed prices change wha
 
 At 14:00:04 an analyst had seen a price of 1.90. A 2.10 update stamped 14:00:03 reached the analyst at 14:00:06. Use the six-message fictional log to find when each price became available. You can run the tutorial in base R or in your browser.
 
+[Compare two deadlines in your own log](decision-changes/). The worked report shows how one millisecond changed one of three fictional quotes. The download includes everything needed to run the comparison in base R.
+
 [Open the replay tutorial](https://github.com/JacobiusMakes/parlayapiR/tree/main/tutorials/point-in-time). The tutorial appears in [R Weekly, issue 49 of 2026](https://rweekly.org/2026-W49.html).
 
 ## How often did an NFL team make an extra point?

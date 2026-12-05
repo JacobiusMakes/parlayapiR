@@ -36,6 +36,9 @@ jobs:
       - name: Render and check the decision-clock report
         working-directory: tutorials/point-in-time
         run: Rscript build-clock-report.R ../../docs/clock-report
+      - name: Build the two-deadline report and its offline project
+        working-directory: tutorials/point-in-time
+        run: Rscript build-change-report.R ../../docs/decision-changes
       - name: Build and install the documented source package
         id: source-package
         run: |
