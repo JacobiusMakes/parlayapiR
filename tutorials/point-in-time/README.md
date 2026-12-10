@@ -2,6 +2,8 @@
 
 At 14:00:04, an analyst records the home team's price as **1.90**. The archive later shows a **2.10** update stamped 14:00:03. Was 1.90 a mistake? Check when the update arrived. The analyst received it at 14:00:06, two seconds after the decision. Giving the analyst 2.10 in a backtest introduces look-ahead bias.
 
+**Change the arrival time yourself.** At 14:00:07, would the analyst still see 2.10 if that message arrived two seconds later? [Read the worked R notebook](receipt-delay.ipynb) or [open it in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapiR/blob/main/tutorials/point-in-time/receipt-delay.ipynb) to edit the delay and replay the decision. The six fictional messages are included.
+
 [Compare the two clocks at eight decision times in your browser][interactive]. The interactive version loads R and Shiny in your browser and uses the six fictional messages below. [Read the twelve-second report](https://jacobiusmakes.github.io/parlayapiR/clock-report/) to see how long the two histories disagreed. It opens without starting R. To reproduce both columns at all eight decision times, [download the report project](https://jacobiusmakes.github.io/parlayapiR/clock-report/project.zip), extract it and run `Rscript replay.R` in that directory with base R.
 
 | Selection | Source updated (UTC) | Received (UTC) | Decimal price |
@@ -53,7 +55,7 @@ In this fictional final, North’s last known Owls price is **1.90**. Move the c
 
 ## Watch two plausible shortcuts fail
 
-Save the script, start R in that directory, and run these lines. Filtering on source time alone makes the delayed update visible too early.
+Save [replay.R](https://raw.githubusercontent.com/JacobiusMakes/parlayapiR/main/tutorials/point-in-time/replay.R), start R in that directory, and run these lines. Filtering on source time alone makes the delayed update visible too early.
 
 ```r
 source("replay.R")
