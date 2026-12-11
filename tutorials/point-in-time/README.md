@@ -29,7 +29,7 @@ The withdrawal took one second to reach the analyst. So did the next quote. Even
 
 Each selection here belongs to the same fictional event, bookmaker, period and moneyline market. In a real log, identify that entire stream before comparing records. Both clocks in this example share a UTC time base. The receipt timestamp records when the observation became available to this analyst.
 
-[Score two pregame basketball models](https://jacobiusmakes.github.io/parlayapiR/articles/scoring-basketball-forecasts.html) that both picked eight of twelve winners. Download the fictional games and run the same Brier-score comparison on your own saved forecasts in base R.
+[Score two pregame basketball models](https://jacobiusmakes.github.io/parlayapiR/articles/scoring-basketball-forecasts.html) that both picked eight of twelve winners. Download the fictional games and run the same Brier-score comparison on your own saved forecasts in base R. [Redraw the same games for both models](https://github.com/JacobiusMakes/parlayapiR/blob/main/tutorials/forecast-scores/paired-games.ipynb) to see how even identical forecasts can appear to score differently when their slates get separated.
 
 For a worked example with two games between the same teams, try [choosing the right fixture for a two-sided report](../fixture-report/README.md). An editor has several away prices in hand and must decide which one belongs in the report.
 
