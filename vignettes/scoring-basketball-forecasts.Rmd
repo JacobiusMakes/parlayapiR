@@ -47,6 +47,10 @@ knitr::kable(groups, digits = 3,
 
 B called the home team a 90% favorite six times. Four won. It called the home team a 10% long shot six times. Two won. These groups explain B's result on this exercise. To assess calibration on your own forecasts, use a larger held-out slate and keep the game count beside each rate.
 
+## Keep the same games in a redraw
+
+Copy A’s two forecasts for the Owls and Breakers games. If the copy and the original draw games separately, 10 of 16 possible two-game comparisons produce a score difference. Pair the games and all four possible redraws tie. [Read the worked notebook](https://github.com/JacobiusMakes/parlayapiR/blob/main/tutorials/forecast-scores/paired-games.ipynb) or [change the models in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapiR/blob/main/tutorials/forecast-scores/paired-games.ipynb). The full twelve-game exercise uses base R.
+
 ## Score your own slate in base R
 
 Save the [twelve-game CSV](https://jacobiusmakes.github.io/parlayapiR/forecast-audit/basketball.csv) and the [R scorer](https://jacobiusmakes.github.io/parlayapiR/forecast-audit/score-games.R) in one folder, then run this command there.
