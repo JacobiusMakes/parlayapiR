@@ -2,6 +2,12 @@
 
 Start with a reproducible example or look up the inputs and return value of a function in the [R package reference](reference/index.html).
 
+## Do the schedules describe the same games?
+
+[Match games across two sports APIs](https://jacobiusmakes.github.io/parlayapi-notebooks/match-games/) before you join odds in R. Start with the fictional basketball schedules and apply the verified NVU name. At five minutes, two pairs qualify. At zero minutes, only one does.
+
+Download `schedule-comparison.json` at the five-minute setting. In `decisions`, A2 pairs with B9 despite a one-minute difference. A3 has two possible IDs in `other_ids`. Keep both out of the price join until you identify the game.
+
 ## How long did a basketball backtest see a different price?
 
 In a twelve-second fictional log, a withdrawal and two delayed prices change what the analyst could have known. [Read the worked quote history](clock-report/) or [download the editable R Markdown report](clock-report/project.zip).
