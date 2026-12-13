@@ -4,6 +4,8 @@ At 14:00:04, an analyst records the home team's price as **1.90**. The archive l
 
 **Try this with a real game.** [Check the two books in a public NBA sample](https://jacobiusmakes.github.io/parlayapi-collections/two-books/?via=r) and click **Check the NBA sample**. Compare the market clock under each pair of prices with the time your browser read the response. If only one book quotes both teams, keep the game in your data and leave the comparison missing. A single snapshot cannot reconstruct earlier quotes. This optional step needs no account or API key.
 
+**Did the price move, or did the order of the teams change?** [Match two samples in R](#compare-two-nba-samples) before comparing the numbers. For a project beyond the public preview, [get a free ParlayAPI key and open the NBA moneyline request](https://parlay-api.com/signup?next=%2Fplayground%3Fsport%3Dbasketball_nba%26markets%3Dh2h%23project&utm_source=github&utm_medium=r_tutorial&utm_campaign=point_in_time_replay&utm_content=nba_capture_project). The examples here work without a key.
+
 **Change the arrival time yourself.** At 14:00:07, would the analyst still see 2.10 if that message arrived two seconds later? [Read the worked R notebook](receipt-delay.ipynb) or [open it in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapiR/blob/main/tutorials/point-in-time/receipt-delay.ipynb) to edit the delay and replay the decision. The six fictional messages are included.
 
 [Compare the two clocks at eight decision times in your browser][interactive]. The interactive version loads R and Shiny in your browser and uses the six fictional messages below. [Read the twelve-second report](https://jacobiusmakes.github.io/parlayapiR/clock-report/) to see how long the two histories disagreed. It opens without starting R. To reproduce both columns at all eight decision times, [download the report project](https://jacobiusmakes.github.io/parlayapiR/clock-report/project.zip), extract it and run `Rscript replay.R` in that directory with base R.
@@ -108,6 +110,27 @@ first_moneyline_quote(snapshot)
 That call downloads one public NBA sample and records your UTC clock when the download finishes. It needs no key. The last line inspects the saved response without another request. It shows the first identifiable priced team, with separate fields for the market update, the bookmaker update and local receipt. A missing update prints as `NA`. A successful zero-event board has a count of zero. A nonempty board can still return `NULL` from the quote helper if it has no usable moneyline selection.
 
 Use `snapshot$board` to inspect the original parsed fields. A single observation gives you a starting record. Measuring a change requires another observation of the same selection. If the request fails or is rate limited, leave the count unknown and respect any retry instructions.
+
+### Compare two NBA samples
+
+Suppose the first row in your first download is Owls at −120. Later the first row says Vale at +110. Those are two teams. To compare the Owls, look up the same game, bookmaker and team in both downloads.
+
+In a local R session, keep `snapshot` from the previous step. [Save compare-previews.R](https://raw.githubusercontent.com/JacobiusMakes/parlayapiR/main/tutorials/point-in-time/compare-previews.R) alongside `capture-preview.R`. When you want a second observation, run this block once. It makes one additional public request.
+
+```r
+source("compare-previews.R")
+second <- capture_nba_preview()
+pairs <- compare_previews(snapshot, second)
+if (is.null(pairs)) {
+  message("No unique matching quotes. The price comparison is unknown.")
+} else {
+  print(pairs[c("event_id", "book", "team", "price_first", "price_second", "prices_differ")])
+}
+```
+
+If the Owls now show −130 at the same book for the same game, `prices_differ` is true for that row. The example prices are fictional. The helper joins NBA moneylines by event ID, both team names, book and selected team. It skips duplicate or unpriced selections. Missing rows do not prove a withdrawal.
+
+Use `received_first` and `received_second` for your two download times. The `market_time_raw` columns preserve the supplied market clocks when available. Two observations cannot tell you when a price moved or whether it moved and came back. The preview does not establish settlement rules or a specific period.
 
 ### Replay the exact moment your sample arrived
 

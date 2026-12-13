@@ -37,3 +37,5 @@ for (age in list(-1, 0.5, NA_real_, Inf, "1000", numeric())) {
 }
 stopifnot(inherits(try(at("06.050", b = "north"), silent = TRUE), "try-error"))
 cat("Two-book cutoff, scope, freshness, withdrawal, conflict, tie and invalid-input checks passed.\n")
+
+source("test_preview_pair.R")
