@@ -39,6 +39,21 @@ For a worked example with two games between the same teams, try [choosing the ri
 
 To follow new exercises and changes to the tools behind them, [import the sports data reading list](https://jacobiusmakes.github.io/parlayapi-notebooks/sports-data-reading-desk/) or subscribe to [Field Notes alone](https://jacobiusmakes.github.io/parlayapi-notebooks/field-notes.atom.xml).
 
+## Can a five-minute check miss the entire move?
+
+Imagine a separate NBA example. The home team’s decimal moneyline is **1.90** at 6 p.m. The price jumps to **2.10** at 6:07 and returns to **1.90** at 6:09. One collector checks at 6:00, 6:05 and 6:10. Another checks at 6:03, 6:08 and 6:13. Only the second records the higher price. Both used the same number of requests.
+
+| First check | Then every | Saw 2.10? | Estimated credits per month |
+| --- | --- | --- | ---: |
+| 6:00 | 15 minutes | No | [720](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/15/6/30/1/h2h) |
+| 6:00 | 5 minutes | No | [2,160](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/5/6/30/1/h2h) |
+| 6:03 | 5 minutes | Yes | 2,160 |
+| 6:00 | 1 minute | Yes | [10,800](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/1/6/30/1/h2h) |
+
+[Download the base R example](https://raw.githubusercontent.com/JacobiusMakes/parlayapiR/main/tutorials/point-in-time/sampling.R) and run `Rscript sampling.R`. Change `sample_window(5, 3)` to `sample_window(5, 4)`. That moves the middle check to 6:09, just as the price returns to 1.90.
+
+Open any linked credit total to change the schedule or see which plan fits. Each estimate assumes six hours a night for 30 nights and one billable NBA moneyline call in one US region per check, with no retries. The calculator changes the frequency. The R example lets you shift the first check. This fictional exercise assumes instant responses. In practice, checking more often can return the same quote.
+
 ## Replay a CSV from your own system
 
 [Download the local replay kit](https://github.com/JacobiusMakes/parlayapiR/releases/download/decision-log-kit-v1.2/decision-log-kit.zip). Extract it, open a terminal in the extracted directory and run this command. It uses base R and reads only the local file.
