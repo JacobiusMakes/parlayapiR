@@ -56,4 +56,25 @@ stopifnot(identical(clipped$seconds, c(0.25, 0.25)),
 missing <- clock_intervals(log, "unknown", t0, t0 + 2)
 stopifnot(nrow(missing) == 1L, !missing$different, missing$seconds == 2)
 stopifnot(inherits(try(clock_intervals(log, "home", t0, t0), silent = TRUE), "try-error"))
+# The standalone clock-report download includes only replay.R and these tests.
+# Also check the optional sampling exercise in the complete tutorial.
+if (file.exists("sampling.R")) {
+  # Independent sampling example. Exercise every possible whole-minute offset.
+  source("sampling.R", local = TRUE)
+  for (step in c(1, 5, 15)) {
+    for (phase in seq_len(step) - 1L) {
+      row <- sample_window(step, phase)
+      stopifnot(row$monthly_credits == 10800 / step,
+                row$observations == 15 / step,
+                row$high_seen == (phase %in% (c(7, 8) %% step)))
+    }
+  }
+  stopifnot(!sample_window(5)$high_seen, sample_window(5, 3)$high_seen,
+            !sample_window(15, 9)$high_seen, sample_window(15, 7)$high_seen)
+  for (bad in list(-1, 1.5, 5, NA_real_, Inf, c(2, 3))) {
+    stopifnot(inherits(try(sample_window(5, bad), silent = TRUE), "try-error"))
+  }
+  stopifnot(inherits(try(sample_window(0), silent = TRUE), "try-error"))
+}
+
 cat("Point-in-time replay checks passed.\n")
