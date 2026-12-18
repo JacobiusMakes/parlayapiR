@@ -45,14 +45,16 @@ Imagine a separate NBA example. The home team’s decimal moneyline is **1.90** 
 
 | First check | Then every | Saw 2.10? | Estimated credits per month |
 | --- | --- | --- | ---: |
-| 6:00 | 15 minutes | No | [720](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/15/6/30/1/h2h) |
-| 6:00 | 5 minutes | No | [2,160](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/5/6/30/1/h2h) |
-| 6:03 | 5 minutes | Yes | 2,160 |
-| 6:00 | 1 minute | Yes | [10,800](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/1/6/30/1/h2h) |
+| 6:00 | 15 minutes | No | [720](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/?via=r_sampling#schedule-v1/nba/15/6/30/1/h2h) |
+| 6:00 | 5 minutes | No | [2,160](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/?via=r_sampling#schedule-v1/nba/5/6/30/1/h2h) |
+| 6:03 | 5 minutes | Yes | [2,160](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/?via=r_shift#schedule-v1/nba/5/6/30/1/h2h) |
+| 6:00 | 1 minute | Yes | [10,800](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/?via=r_sampling#schedule-v1/nba/1/6/30/1/h2h) |
 
 [Download the base R example](https://raw.githubusercontent.com/JacobiusMakes/parlayapiR/main/tutorials/point-in-time/sampling.R) and run `Rscript sampling.R`. Change `sample_window(5, 3)` to `sample_window(5, 4)`. That moves the middle check to 6:09, just as the price returns to 1.90.
 
-Open any linked credit total to change the schedule or see which plan fits. Each estimate assumes six hours a night for 30 nights and one billable NBA moneyline call in one US region per check, with no retries. The calculator changes the frequency. The R example lets you shift the first check. This fictional exercise assumes instant responses. In practice, checking more often can return the same quote.
+**Try the 6:03 row.** Open its 2,160-credit link and change the first check to 6:04. The collector arrives just as the price drops. The monthly bill stays the same. The replay runs in your browser with JavaScript and makes no odds requests.
+
+Each estimate assumes six hours a night for 30 nights and one billable NBA moneyline call in one US region per check, with no retries. This fictional exercise assumes instant responses. In practice, checking more often can return the same quote.
 
 ## Replay a CSV from your own system
 
