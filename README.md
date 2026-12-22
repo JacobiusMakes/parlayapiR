@@ -18,6 +18,9 @@ also provides sports, scores and player props. Price calculations run locally.
 For historical odds or closing lines, check your account’s archive access
 and the request cost before using your key.
 
+Building an NBA dashboard? [Use one odds call for three charts](#going-live)
+and compare the monthly cost of refreshing every minute or every 15 minutes.
+
 ## Start with an offline tutorial
 
 [Rebuild what was known at a decision time](tutorials/point-in-time/README.md)
@@ -146,17 +149,53 @@ pa_kelly(0.55, +110, odds_format = "american", fraction = 0.25,
 
 ## Going live
 
-Once your sandbox request works, [create a free account](https://parlay-api.com/signup?utm_source=github&utm_medium=sdk_readme&utm_campaign=r_first_request) to get your own API key. Check the [current plans and credit allowances](https://parlay-api.com/pricing?utm_source=github&utm_medium=sdk_readme&utm_campaign=r_first_request) for your workload. Set the key in your R session before making a live request.
+### What does an NBA odds dashboard cost to run?
+
+Three charts can use the same NBA board. If each chart fetches its own copy
+every minute for six hours a day, that's 32,400 requests in 30 days. Fetch
+once per minute and pass the result to all three charts and it's 10,800.
+Both schedules show the same number of snapshots per chart.
+
+For pregame moneylines (`h2h`) in one region (`us`), budget one credit per
+billable request. [Open this one-minute schedule in the plan calculator](https://parlay-api.com/playground?sport=basketball_nba&markets=h2h&interval=1&hours=6&days=30&live=0&utm_source=github&utm_medium=r_readme&utm_campaign=r_first_poll&utm_content=nba_moneyline#plan)
+to check Starter monthly or change the interval to 15 minutes for 720 credits,
+within Free. The calculator makes no odds requests. Allow for retries, other
+jobs and any additional server processes fetching their own copies.
+
+### Try one private request from R
+
+After the sandbox example works, [create a free account](https://parlay-api.com/signup?utm_source=github&utm_medium=sdk_readme&utm_campaign=r_first_request)
+and set `PARLAY_API_KEY` in your private user-level `~/.Renviron`. Restart R
+and load `library(parlayapiR)`. Keep the key out of notebooks and source control.
+The block below makes one client call, even if your session was in sandbox
+mode. The client can retry a transient failure.
 
 ```r
-pa_auth("your-api-key")   # or set PARLAY_API_KEY in .Renviron
-
-events <- pa_odds("basketball_nba", markets = "h2h,spreads,totals")
-props  <- pa_props("baseball_mlb", markets = "player_strikeouts")
-
-# Closing lines, the calibration target for backtests
-closes <- pa_closing_odds("basketball_nba", season = "2024")
+board <- NULL
+board <- local({
+  if (!nzchar(trimws(Sys.getenv("PARLAY_API_KEY")))) {
+    stop("Set PARLAY_API_KEY in ~/.Renviron and restart R.")
+  }
+  x <- pa_odds("basketball_nba", regions = "us", markets = "h2h",
+               sandbox = FALSE)
+  if (identical(x, list())) {
+    message("No matching pregame events in this response.")
+  } else if (is.data.frame(x) && nrow(x) > 0 &&
+             all(c("away_team", "home_team", "bookmakers") %in% names(x))) {
+    print(head(x[c("away_team", "home_team")], 3))
+  } else {
+    stop("Unexpected odds response. Check the structure before plotting.")
+  }
+  x
+})
 ```
+
+Use `board` for each chart. An event in the table doesn't guarantee your
+book quoted both teams. If the table has rows, inspect
+`board$bookmakers[[1]]` for the first event before plotting prices.
+Props and closing lines use separate requests
+with their own costs and access rules. Check [current plans and credit allowances](https://parlay-api.com/pricing?utm_source=github&utm_medium=sdk_readme&utm_campaign=r_first_request)
+before adding them.
 
 ### Look up a game date
 
