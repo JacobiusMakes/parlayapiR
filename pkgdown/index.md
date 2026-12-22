@@ -2,6 +2,28 @@
 
 Start with a reproducible example or look up the inputs and return value of a function in the [R package reference](reference/index.html).
 
+## How much does an NBA odds dashboard cost?
+
+Suppose you have a price chart, a table of games and a list of books.
+All three use the same US pregame moneylines. How many credits do you
+save if they read a single board instead of each making a request?
+
+```r
+# One region, one moneyline market, six hours per day, 30 days
+interval_minutes <- c(1, 15)
+refreshes <- 6 * 60 * 30 / interval_minutes
+data.frame(interval_minutes, shared = refreshes, separate = 3 * refreshes)
+```
+
+At one credit per billable call, sharing the board cuts the one-minute
+estimate from 32,400 to 10,800 credits. Refresh the shared board every
+15 minutes and the estimate drops to 720. Add retries and any other jobs
+to your budget. A slower schedule can miss price changes between checks.
+
+[Check the one-minute schedule against monthly plans](https://parlay-api.com/playground?sport=basketball_nba&markets=h2h&interval=1&hours=6&days=30&live=0&utm_source=r_package&utm_medium=reference&utm_campaign=r_first_poll&utm_content=nba_moneyline#plan)
+or [fetch one private board in R](https://github.com/JacobiusMakes/parlayapiR#going-live).
+The calculation above runs offline.
+
 ## Do the schedules describe the same games?
 
 [Match games across two sports APIs](https://jacobiusmakes.github.io/parlayapi-notebooks/match-games/) before you join odds in R. Start with the fictional basketball schedules and apply the verified NVU name. At five minutes, two pairs qualify. At zero minutes, only one does.
