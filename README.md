@@ -4,9 +4,9 @@
 [![R-CMD-check](https://github.com/JacobiusMakes/parlayapiR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/JacobiusMakes/parlayapiR/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-R client for [ParlayAPI](https://parlay-api.com), a real-time sports
-odds API with 30+ sportsbook sources, player props and historical
-endpoints. Availability varies by sport, bookmaker, market, date and
+R client for [ParlayAPI](https://parlay-api.com), a sports
+odds API with about 30 sportsbooks, exchanges and fantasy apps, player props
+and historical endpoints. Free 1,000 credits a month, no card. Starter is $5 a month for 20,000 credits ([all plans](https://parlay-api.com/pricing)). Availability varies by sport, bookmaker, market, date and
 account access. The package provides HTTP clients and local calculations
 for devigging and Kelly sizing; those calculations depend on their inputs
 and do not establish a profitable betting strategy.
@@ -268,4 +268,4 @@ matches the rest of the ParlayAPI SDK family.
 
 ---
 
-Part of the [ParlayAPI](https://parlay-api.com) ecosystem: a real-time sports odds API with a free tier of 1,000 credits per month, no card required. Explore all the tools at [github.com/JacobiusMakes](https://github.com/JacobiusMakes).
+Part of the [ParlayAPI](https://parlay-api.com) ecosystem: a sports odds API with a free tier of 1,000 credits per month, no card required. Explore all the tools at [github.com/JacobiusMakes](https://github.com/JacobiusMakes).
