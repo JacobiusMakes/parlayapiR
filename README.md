@@ -21,6 +21,17 @@ and the request cost before using your key.
 Building an NBA dashboard? [Use one odds call for three charts](#going-live)
 and compare the monthly cost of refreshing every minute or every 15 minutes.
 
+## First result, no key
+
+```r
+install.packages("parlayapiR", type = "source",
+  repos = c("https://community.r-multiverse.org", "https://cloud.r-project.org"))
+events <- parlayapiR::pa_odds("nba", markets = "h2h", sandbox = TRUE)
+events$home_team   # fictional sandbox games
+```
+
+More calls are in the [quickstart](#quickstart-no-key-needed).
+
 ## Start with an offline tutorial
 
 [Rebuild what was known at a decision time](tutorials/point-in-time/README.md)
