@@ -50,6 +50,6 @@ ParlayAPI extension endpoint (The Odds API has no flat-props shape).
 \examples{
 \donttest{
 props <- pa_props("basketball_nba", sandbox = TRUE)
-head(props[, c("bookmaker", "player_name", "market_key", "line")])
+head(props[, c("bookmaker", "player", "market_key", "line")])
 }
 }

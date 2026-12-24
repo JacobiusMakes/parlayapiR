@@ -123,7 +123,7 @@ events <- pa_odds("nba", markets = "h2h", sandbox = TRUE)
 events$home_team
 
 props <- pa_props("basketball_nba", sandbox = TRUE)
-head(props[, c("bookmaker", "player_name", "market_key", "line",
+head(props[, c("bookmaker", "player", "market_key", "line",
                "over_price", "under_price")])
 ```
 

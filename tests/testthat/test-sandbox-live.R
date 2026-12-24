@@ -32,7 +32,7 @@ test_that("sandbox props return a flat quote table", {
   props <- pa_props("basketball_nba", sandbox = TRUE)
   expect_s3_class(props, "data.frame")
   expect_true(all(
-    c("bookmaker", "player_name", "market_key", "line", "over_price",
+    c("bookmaker", "player", "market_key", "line", "over_price",
       "under_price") %in% names(props)
   ))
   expect_gt(nrow(props), 0)

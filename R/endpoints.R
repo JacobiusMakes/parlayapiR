@@ -157,7 +157,7 @@ pa_scores <- function(sport, days_from = NULL,
 #' @examples
 #' \donttest{
 #' props <- pa_props("basketball_nba", sandbox = TRUE)
-#' head(props[, c("bookmaker", "player_name", "market_key", "line")])
+#' head(props[, c("bookmaker", "player", "market_key", "line")])
 #' }
 pa_props <- function(sport,
                      markets = NULL,
