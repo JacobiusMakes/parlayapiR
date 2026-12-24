@@ -47,16 +47,17 @@ each quote and when your application received it.
 Requires an API key and a date within the plan's historical window.
 Check the \href{https://parlay-api.com/historical-coverage}{archive coverage}
 for your sport and source before spending credits. Its date span can
-contain gaps. The one-region, one-moneyline request below costs 10
-credits once billed and can return an empty result.
+contain gaps. The one-moneyline request below costs 10 credits. It can
+return an empty result, which costs nothing. The Free plan looks back
+48 hours; longer windows are on paid plans.
 There is no sandbox equivalent.
 }
 \examples{
 \dontrun{
-# Replace the example date with one inside your plan's window.
+# Yesterday (UTC) is inside every plan's window, Free included.
 games <- pa_historical(
   "basketball_nba",
-  date = "2026-11-29",
+  date = format(Sys.time() - 86400, "\%Y-\%m-\%d", tz = "UTC"),
   regions = "us",
   markets = "h2h",
   sandbox = FALSE

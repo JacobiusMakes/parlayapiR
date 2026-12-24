@@ -49,8 +49,8 @@ pa_auth <- function(key = NULL) {
 #' check your parser before making an account-backed request.
 #'
 #' Sandbox data notes:
-#' * Prices are always returned in American format, whatever
-#'   `odds_format` you request.
+#' * [pa_odds()] prices follow `odds_format`. [pa_props()] sandbox prices
+#'   are always American.
 #' * [pa_historical()] and [pa_closing_odds()] have no sandbox
 #'   equivalent and will error in sandbox mode.
 #'

@@ -6,7 +6,7 @@
 \alias{parlayapiR-package}
 \title{parlayapiR: Client for the ParlayAPI Sports Odds API}
 \description{
-Query real-time and historical sports betting odds from
+Query current and historical sports betting odds from
 \href{https://parlay-api.com}{ParlayAPI}. The package mirrors the core of
 the official Python SDK (\verb{pip install parlay-api}):
 }

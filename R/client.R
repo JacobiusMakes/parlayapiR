@@ -86,11 +86,23 @@ pa_request <- function(path, query = list(), sandbox = FALSE) {
   req <- httr2::req_retry(req, max_tries = 2)
   req <- httr2::req_error(req, body = pa_error_body)
   resp <- httr2::req_perform(req)
+  if (identical(path[length(path)], "props")) pa_note_next_page(resp)
   jsonlite::fromJSON(
     httr2::resp_body_string(resp),
     simplifyVector = TRUE,
     simplifyDataFrame = TRUE
   )
+}
+
+# The props endpoint returns one page at a time and says so in headers.
+pa_note_next_page <- function(resp) {
+  if (identical(httr2::resp_header(resp, "x-result-has-more"), "true")) {
+    message(
+      "This is one page of props and more rows are available. ",
+      "Use offset = ", httr2::resp_header(resp, "x-next-offset"),
+      " for the next page, or filter with markets, bookmakers or event_id."
+    )
+  }
 }
 
 # Path prefix for live vs sandbox sport endpoints.

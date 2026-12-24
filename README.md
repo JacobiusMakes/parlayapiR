@@ -194,16 +194,20 @@ Use `board` for each chart. An event in the table doesn't guarantee your
 book quoted both teams. If the table has rows, inspect
 `board$bookmakers[[1]]` for the first event before plotting prices.
 Props and closing lines use separate requests
-with their own costs and access rules. Check [current plans and credit allowances](https://parlay-api.com/pricing?utm_source=github&utm_medium=sdk_readme&utm_campaign=r_first_request)
+with their own costs and access rules. `pa_odds()` lists games that have not
+started. When it or `pa_props()` comes back empty, the development version
+says so in a message. When your credits run out, the call stops with an error
+that shows the service's reason and reset date. Check [current plans and credit allowances](https://parlay-api.com/pricing?utm_source=github&utm_medium=sdk_readme&utm_campaign=r_first_request)
 before adding them.
 
 ### Look up a game date
 
-Start with the [free archive lookup](https://parlay-api.com/historical-coverage) for your sport and source. The earliest and latest dates can have gaps between them. Choose a UTC game date inside your plan's lookback. When you are ready to spend credits, this request uses 10 for one region and one moneyline market, even if the lookup returns no events.
+Start with the [free archive lookup](https://parlay-api.com/historical-coverage) for your sport and source. The earliest and latest dates can have gaps between them. Choose a UTC game date inside your plan's lookback: 48 hours on Free, 7 days on Starter, longer on [larger plans](https://parlay-api.com/pricing). This moneyline request costs 10 credits. A lookup that returns no events costs nothing.
 
 ```r
-# Replace the example date with your chosen UTC game date.
-games <- pa_historical("basketball_nba", date = "2026-11-29",
+# Yesterday (UTC) is inside every plan's lookback, Free included.
+yesterday <- format(Sys.time() - 86400, "%Y-%m-%d", tz = "UTC")
+games <- pa_historical("basketball_nba", date = yesterday,
                        regions = "us", markets = "h2h")
 ```
 

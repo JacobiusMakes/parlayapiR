@@ -20,8 +20,8 @@ check your parser before making an account-backed request.
 \details{
 Sandbox data notes:
 \itemize{
-\item Prices are always returned in American format, whatever
-\code{odds_format} you request.
+\item \code{\link[=pa_odds]{pa_odds()}} prices follow \code{odds_format}. \code{\link[=pa_props]{pa_props()}} sandbox prices
+are always American.
 \item \code{\link[=pa_historical]{pa_historical()}} and \code{\link[=pa_closing_odds]{pa_closing_odds()}} have no sandbox
 equivalent and will error in sandbox mode.
 }

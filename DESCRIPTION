@@ -3,7 +3,7 @@ Title: Client for the 'ParlayAPI' Sports Odds API
 Version: 0.1.8
 Authors@R:
     person("Jacob", "Galperin", , "jgalperi@ramapo.edu", role = c("aut", "cre"))
-Description: Query real-time and historical sports betting odds from the
+Description: Query current and historical sports betting odds from the
     'ParlayAPI' service <https://parlay-api.com>, which aggregates odds
     from more than 30 sportsbook sources. Coverage and historical
     availability depend on the sport, source, market, date and account.

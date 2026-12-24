@@ -30,7 +30,7 @@ pa_sports <- function(all = FALSE, sandbox = NULL) {
 #' identities and supported filters when migrating an existing client.
 #'
 #' In sandbox mode the endpoint is keyless and serves synthetic events;
-#' sandbox prices are always American regardless of `odds_format`.
+#' prices follow `odds_format`.
 #'
 #' @param sport A sport key such as `"basketball_nba"` or a short league name
 #'   such as `"nba"`, `"nfl"`, `"nhl"` or `"epl"`. See
@@ -75,11 +75,19 @@ pa_odds <- function(sport,
     query$commenceTimeFrom <- commence_time_from
     query$commenceTimeTo <- commence_time_to
   }
-  pa_request(
+  events <- pa_request(
     c(pa_sports_prefix(sandbox), sport, "odds"),
     query,
     sandbox = sandbox
   )
+  if (!sandbox && length(events) == 0L) {
+    message(
+      "No games came back for \"", sport, "\" with these filters. ",
+      "pa_odds() lists games that have not started, so the list can be ",
+      "empty during games or out of season. Check the key with pa_sports()."
+    )
+  }
+  events
 }
 
 #' Get scores for events in a sport
@@ -178,6 +186,13 @@ pa_props <- function(sport,
   )
   # The endpoint wraps rows in {sport_key, count, props}; return rows.
   if (is.list(out) && !is.null(out$props)) {
+    if (!sandbox && length(out$props) == 0L && (is.null(offset) || offset == 0)) {
+      message(
+        "No player props came back for \"", sport, "\" with these filters. ",
+        "The sport may be out of season or have no props listed yet. ",
+        "Check the key with pa_sports()."
+      )
+    }
     return(out$props)
   }
   out
@@ -193,8 +208,9 @@ pa_props <- function(sport,
 #' Requires an API key and a date within the plan's historical window.
 #' Check the [archive coverage](https://parlay-api.com/historical-coverage)
 #' for your sport and source before spending credits. Its date span can
-#' contain gaps. The one-region, one-moneyline request below costs 10
-#' credits once billed and can return an empty result.
+#' contain gaps. The one-moneyline request below costs 10 credits. It can
+#' return an empty result, which costs nothing. The Free plan looks back
+#' 48 hours; longer windows are on paid plans.
 #' There is no sandbox equivalent.
 #'
 #' @inheritParams pa_odds
@@ -208,10 +224,10 @@ pa_props <- function(sport,
 #' @export
 #' @examples
 #' \dontrun{
-#' # Replace the example date with one inside your plan's window.
+#' # Yesterday (UTC) is inside every plan's window, Free included.
 #' games <- pa_historical(
 #'   "basketball_nba",
-#'   date = "2026-11-29",
+#'   date = format(Sys.time() - 86400, "%Y-%m-%d", tz = "UTC"),
 #'   regions = "us",
 #'   markets = "h2h",
 #'   sandbox = FALSE
@@ -261,11 +277,11 @@ pa_historical <- function(sport,
 #' @export
 #' @examples
 #' \dontrun{
+#' # Yesterday (UTC) is inside every plan's window, Free included.
 #' closes <- pa_closing_odds(
 #'   "basketball_nba",
 #'   markets = "h2h",
-#'   date_from = "2024-01-01",
-#'   date_to = "2024-01-07",
+#'   date = format(Sys.time() - 86400, "%Y-%m-%d", tz = "UTC"),
 #'   sandbox = FALSE
 #' )
 #' }

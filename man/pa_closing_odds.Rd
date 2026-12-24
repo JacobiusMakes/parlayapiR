@@ -51,11 +51,11 @@ Requires an API key; errors in sandbox mode.
 }
 \examples{
 \dontrun{
+# Yesterday (UTC) is inside every plan's window, Free included.
 closes <- pa_closing_odds(
   "basketball_nba",
   markets = "h2h",
-  date_from = "2024-01-01",
-  date_to = "2024-01-07",
+  date = format(Sys.time() - 86400, "\%Y-\%m-\%d", tz = "UTC"),
   sandbox = FALSE
 )
 }

@@ -1,3 +1,8 @@
+# parlayapiR (development version)
+
+- `pa_odds()` and `pa_props()` say when a request returns nothing, and `pa_props()` says when more rows are available on the next page.
+- Help corrected: sandbox odds follow `odds_format`; an empty archive lookup costs nothing; the Free plan looks back 48 hours. Archive examples use yesterday's date.
+
 # parlayapiR 0.1.8
 
 - The line-shopping article now runs offline on a packaged basketball fixture. It matches the event, market and outcome before comparing two books, and explicitly requests American prices in the optional account example.

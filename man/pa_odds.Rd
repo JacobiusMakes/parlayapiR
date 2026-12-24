@@ -51,7 +51,7 @@ identities and supported filters when migrating an existing client.
 }
 \details{
 In sandbox mode the endpoint is keyless and serves synthetic events;
-sandbox prices are always American regardless of \code{odds_format}.
+prices follow \code{odds_format}.
 }
 \examples{
 \donttest{

@@ -1,6 +1,6 @@
 #' parlayapiR: Client for the ParlayAPI Sports Odds API
 #'
-#' Query real-time and historical sports betting odds from
+#' Query current and historical sports betting odds from
 #' [ParlayAPI](https://parlay-api.com). The package mirrors the core of
 #' the official Python SDK (`pip install parlay-api`):
 #'
