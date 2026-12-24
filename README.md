@@ -30,6 +30,8 @@ events <- parlayapiR::pa_odds("nba", markets = "h2h", sandbox = TRUE)
 events$home_team   # fictional sandbox games
 ```
 
+Source installs may require compilation tools for dependencies; [Installation](#installation) has the other ways to install.
+
 More calls are in the [quickstart](#quickstart-no-key-needed).
 
 ## Start with an offline tutorial
