@@ -24,13 +24,13 @@ and compare the monthly cost of refreshing every minute or every 15 minutes.
 ## First result, no key
 
 ```r
-install.packages("parlayapiR", type = "source",
+install.packages("parlayapiR",
   repos = c("https://community.r-multiverse.org", "https://cloud.r-project.org"))
 events <- parlayapiR::pa_odds("nba", markets = "h2h", sandbox = TRUE)
 events$home_team   # fictional sandbox games
 ```
 
-Source installs may require compilation tools for dependencies; [Installation](#installation) has the other ways to install.
+On Windows and macOS, a current R installs ready-built packages. On Linux, R builds them from source and needs the libcurl and OpenSSL development packages. [Installation](#installation) has the other ways to install.
 
 More calls are in the [quickstart](#quickstart-no-key-needed).
 
@@ -79,23 +79,19 @@ The released package is available from [R-multiverse Community](https://communit
 install.packages(
   "parlayapiR",
   repos = c(Community = "https://community.r-multiverse.org",
-            CRAN = "https://cloud.r-project.org"),
-  type = "source"
+            CRAN = "https://cloud.r-project.org")
 )
 packageVersion("parlayapiR")
 parlayapiR::pa_american_to_decimal(150)
 # 2.5
 ```
 
-The calculation uses no API key or sports data request. Source installs may require compilation tools for dependencies. You can also use the maintainer's package repository:
+The calculation uses no API key or sports data request. You can also use the maintainer's package repository. It holds the source package only, so install the two dependencies first:
 
 ```r
-install.packages(
-  "parlayapiR",
-  repos = c(ParlayAPI = "https://jacobiusmakes.github.io/parlayapiR/r",
-            CRAN = "https://cloud.r-project.org"),
-  type = "source"
-)
+install.packages(c("httr2", "jsonlite"), repos = "https://cloud.r-project.org")
+install.packages("parlayapiR", repos = "https://jacobiusmakes.github.io/parlayapiR/r",
+                 type = "source")
 packageVersion("parlayapiR")
 ```
 
