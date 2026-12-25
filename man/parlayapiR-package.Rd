@@ -41,11 +41,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Jacob Galperin \email{jgalperi@ramapo.edu}
+\strong{Maintainer}: ParlayAPI \email{support@parlay-api.com}
 
 Authors:
 \itemize{
-  \item Jacob Galperin \email{jgalperi@ramapo.edu}
+  \item ParlayAPI \email{support@parlay-api.com}
 }
 
 }

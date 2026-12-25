@@ -1,13 +1,13 @@
 # CRAN submission runbook
 
 Step-by-step path from this repo to a CRAN release. Steps marked
-**FOUNDER** need Jacob personally (CRAN requires maintainer email
+**FOUNDER** need the owner personally (CRAN requires maintainer email
 confirmations that nobody else can click).
 
 ## 0. One-time prerequisites
 
-- The maintainer email in `DESCRIPTION` (`jgalperi@ramapo.edu`) must be
-  an inbox Jacob reads: CRAN sends a confirmation link there at
+- The maintainer email in `DESCRIPTION` (`support@parlay-api.com`) must be
+  an inbox the owner reads: CRAN sends a confirmation link there at
   submission and every future update goes through it. If a different
   address is preferred, change `Authors@R` before submitting.
 - Install R locally (CRAN submission needs local builds):

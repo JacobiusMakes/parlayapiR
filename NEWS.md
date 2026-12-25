@@ -1,6 +1,7 @@
-# parlayapiR (development version)
+# parlayapiR 0.1.9
 
 - `pa_odds()` and `pa_props()` say when a request returns nothing, and `pa_props()` says when more rows are available on the next page.
+- The package's author and maintainer is listed as ParlayAPI with the public support address.
 - Help corrected: sandbox odds follow `odds_format`; an empty archive lookup costs nothing; the Free plan looks back 48 hours. Archive examples use yesterday's date.
 
 # parlayapiR 0.1.8
