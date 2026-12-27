@@ -45,5 +45,33 @@ local({
                       shot(receipt = "bad"), shot(receipt = "2026-02-30T01:02:03.222Z"))) {
     stopifnot(inherits(try(compare_previews(a, second), silent = TRUE), "try-error"))
   }
+  # Both American encodings at even money pay the same.
+  for (sign in c(1, -1)) {
+    first <- shot(100 * sign, receipt = a$received_utc)
+    same <- compare_previews(first, shot(-100 * sign))
+    stopifnot(!any(same$prices_differ), same$price_first[same$team == "Owls"] == 100 * sign,
+              same$price_second[same$team == "Owls"] == -100 * sign)
+    stopifnot(any(compare_previews(first, shot(-101 * sign))$prices_differ))
+  }
+  # A price disappearing must not improve the apparent match rate.
+  full <- function(left, right) compare_previews(left, right, keep_unmatched = TRUE)
+  absent <- full(a, shot("off"))
+  stopifnot(nrow(absent) == 2L, is.na(absent$prices_differ[absent$team == "Owls"]),
+            is.na(absent$price_second[absent$team == "Owls"]),
+            sum(!is.na(absent$prices_differ)) == 1L)
+  earlier_empty <- empty
+  earlier_empty$received_utc <- a$received_utc
+  stopifnot(is.null(full(earlier_empty, empty)),
+            all(is.na(full(earlier_empty, b)$price_first)),
+            all(is.na(full(a, empty)$price_second)),
+            nrow(full(a, empty)) == 2L, nrow(full(earlier_empty, b)) == 2L)
+  disjoint <- full(a, shot(book_id = "south"))
+  stopifnot(nrow(disjoint) == 4L, all(is.na(disjoint$prices_differ)))
+  duplicate <- full(a, shot(extra = list(list(name = "Owls", price = 140))))
+  stopifnot(nrow(duplicate) == 2L, is.na(duplicate$prices_differ[duplicate$team == "Owls"]))
+  stopifnot(identical(full(a, b), result))
+  for (flag in list(1, NA, NULL, c(TRUE, FALSE))) {
+    stopifnot(inherits(try(compare_previews(a, b, flag), silent = TRUE), "try-error"))
+  }
   cat("Two-receipt comparison checks passed.\n")
 })
