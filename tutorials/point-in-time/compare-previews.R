@@ -1,7 +1,10 @@
 # Source capture-preview.R first. No network calls or API keys here.
 # Compare two captured NBA h2h samples. Only the fields visible in the
 # public preview can be matched. This does not reconstruct a tick history.
-compare_previews <- function(earlier, later) {
+compare_previews <- function(earlier, later, keep_unmatched = FALSE) {
+  if (!is.logical(keep_unmatched) || length(keep_unmatched) != 1L || is.na(keep_unmatched)) {
+    stop("Use TRUE or FALSE for keep_unmatched.")
+  }
   receipt <- function(x) {
     stamp <- x[["received_utc"]]
     if (!is.character(stamp) || length(stamp) != 1L || is.na(stamp) ||
@@ -62,10 +65,16 @@ compare_previews <- function(earlier, later) {
   }
   a <- rows(earlier)
   b <- rows(later)
-  if (!NROW(a) || !NROW(b)) return(NULL)
-  pairs <- merge(a, b, by = key, suffixes = c("_first", "_second"))
+  if (!NROW(a) && !NROW(b)) return(NULL)
+  if (!keep_unmatched && (!NROW(a) || !NROW(b))) return(NULL)
+  # Supply the missing schema so a successful empty board still joins.
+  if (is.null(a)) a <- b[0, , drop = FALSE]
+  if (is.null(b)) b <- a[0, , drop = FALSE]
+  pairs <- merge(a, b, by = key, all = keep_unmatched, suffixes = c("_first", "_second"))
   if (!nrow(pairs)) return(NULL)
-  pairs$prices_differ <- pairs$price_first != pairs$price_second
+  # Keep both raw signs in the report. +100 and -100 pay the same.
+  normalize <- function(price) ifelse(price == -100, 100, price)
+  pairs$prices_differ <- normalize(pairs$price_first) != normalize(pairs$price_second)
   pairs$received_first <- earlier[["received_utc"]]
   pairs$received_second <- later[["received_utc"]]
   pairs

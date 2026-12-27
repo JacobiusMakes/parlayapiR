@@ -4,7 +4,7 @@ At 14:00:04, an analyst records the home team's price as **1.90**. The archive l
 
 **Try this with a real game.** [Check the two books in a public NBA sample](https://jacobiusmakes.github.io/parlayapi-collections/two-books/?via=r) and click **Check the NBA sample**. Compare the market clock under each pair of prices with the time your browser read the response. If only one book quotes both teams, keep the game in your data and leave the comparison missing. A single snapshot cannot reconstruct earlier quotes. This optional step needs no account or API key.
 
-**Did the price move, or did the order of the teams change?** [Match two samples in R](#compare-two-nba-samples) before comparing the numbers. For a project beyond the public preview, [get a free ParlayAPI key and open the NBA moneyline request](https://parlay-api.com/signup?next=%2Fplayground%3Fsport%3Dbasketball_nba%26markets%3Dh2h%23project&utm_source=github&utm_medium=r_tutorial&utm_campaign=point_in_time_replay&utm_content=nba_capture_project). The examples here work without a key.
+**Did the price move, or did the order of the teams change?** [Match two samples in R](#compare-two-nba-samples) before comparing the numbers. [Count the quotes you could actually compare](#how-many-quotes-could-you-compare) when a book drops a team from the sample. For a project beyond the public preview, [get a free ParlayAPI key and open the NBA moneyline request](https://parlay-api.com/signup?next=%2Fplayground%3Fsport%3Dbasketball_nba%26markets%3Dh2h%23project&utm_source=github&utm_medium=r_tutorial&utm_campaign=point_in_time_replay&utm_content=nba_capture_project). The examples here work without a key.
 
 **Change the arrival time yourself.** At 14:00:07, would the analyst still see 2.10 if that message arrived two seconds later? [Read the worked R notebook](receipt-delay.ipynb) or [open it in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapiR/blob/main/tutorials/point-in-time/receipt-delay.ipynb) to edit the delay and replay the decision. The six fictional messages are included.
 
@@ -148,6 +148,69 @@ if (is.null(pairs)) {
 If the Owls now show −130 at the same book for the same game, `prices_differ` is true for that row. The example prices are fictional. The helper joins NBA moneylines by event ID, both team names, book and selected team. It skips duplicate or unpriced selections. Missing rows do not prove a withdrawal.
 
 Use `received_first` and `received_second` for your two download times. The `market_time_raw` columns preserve the supplied market clocks when available. Two observations cannot tell you when a price moved or whether it moved and came back. The preview does not establish settlement rules or a specific period.
+
+### How many quotes could you compare?
+
+Imagine your first NBA download has three quotes. In the second, one
+price changes, one team goes from +100 to −100 and one quote is missing.
+Did two prices change? Both versions of even money return $200 including
+the stake on a winning $100 bet. Only one payout changed.
+
+Run this fictional example with the two R files above in your working
+directory. It works offline with base R.
+
+```r
+source("capture-preview.R")
+source("compare-previews.R")
+
+demo <- function(stamp, north, south) {
+  book <- function(key, prices) {
+    sides <- lapply(names(prices), function(team) {
+      list(name = team, price = prices[[team]])
+    })
+    list(key = key, markets = list(list(key = "h2h", outcomes = sides)))
+  }
+  game <- list(id = "demo", sport_key = "basketball_nba",
+               home_team = "Owls", away_team = "Vale",
+               bookmakers = list(book("north", north), book("south", south)))
+  preview_record(list(sport_key = "basketball_nba", events_returned = 1L,
+                      events = list(game)), stamp)
+}
+
+a <- demo("2026-12-01T18:00:00.000Z", c(Owls = -120, Vale = 100), c(Owls = -115))
+b <- demo("2026-12-01T18:02:00.000Z", c(Vale = -100, Owls = -130), numeric())
+report <- compare_previews(a, b, keep_unmatched = TRUE)
+print(report[c("book", "team", "price_first", "price_second", "prices_differ")])
+table(report$prices_differ, useNA = "always")
+```
+
+At north, the Owls changed price and Vale stayed at even money.
+At south, the Owls comparison is unknown. Report **one change in two
+comparable quotes**, with **two of three** covered. A missing reply or
+failed download gives you no second sample to compare.
+
+Use `keep_unmatched = TRUE` on your own snapshots to retain every selection
+with a unique usable price in at least one. A missing, duplicate or invalid
+price on the other side leaves the comparison as `NA`. This measures overlap
+within the samples. It can't tell you how many books were missing from both.
+
+**Budget the observation pair.** For a regular project, use the authenticated
+US NBA moneyline board. One league request per check can cover multiple teams.
+At one credit per request, six hours a night for 30 nights gives you two choices:
+
+- Take one snapshot every 15 minutes and compare neighbors within each night.
+  That's 24 checks and 23 comparisons per night, or 720 credits a month.
+  [Free includes 1,000 monthly credits](https://parlay-api.com/signup?utm_source=github&utm_medium=r_tutorial&utm_campaign=r_quote_overlap&utm_content=neighbors).
+- Want to compare 6:00 with 6:02, then 6:15 with 6:17? Add a second check
+  two minutes into each 15-minute window. That's 48 checks and 24 pairs
+  per night, or 1,440 credits a month.
+  [Starter includes 20,000 credits for $5 monthly](https://parlay-api.com/signup?tier=starter&billing_interval=month&utm_source=github&utm_medium=r_tutorial&utm_campaign=r_quote_overlap&utm_content=paired).
+
+These counts assume a single region and market with no retries. A scheduled
+pair can still have zero comparable prices. The helper above reads public
+preview records. For a private project, [start with one authenticated R request](../../README.md#going-live)
+and check the response shape and odds format before adapting your code.
+[See current plans](https://parlay-api.com/pricing) or [review your billing](https://parlay-api.com/dashboard/billing).
 
 ### Replay the exact moment your sample arrived
 
