@@ -24,6 +24,53 @@ to your budget. A slower schedule can miss price changes between checks.
 or [fetch one private board in R](https://github.com/JacobiusMakes/parlayapiR#going-live).
 The calculation above runs offline.
 
+## How can a probability move while the price stands still?
+
+Anaheim stays at **-250**. Change only Colorado from +190 to +220 and
+Anaheim's share after removing the margin goes from **67.44% to 69.57%**.
+An alert set to fire at 69% would go off even though the Ducks still pay
+the same.
+
+Try the same experiment with a third outcome. Keep Everton at +410 and
+Manchester City at -165. Change the draw from +330 to +250. Which way
+does Everton's share move?
+
+```r
+# Each row is a complete market at one book. Only the first row
+# of each pair was observed. The second is a what-if.
+nhl <- rbind(saved = c(Ducks = -250, Avalanche = 190),
+             test  = c(Ducks = -250, Avalanche = 220))
+epl <- rbind(saved = c(Everton = 410, Draw = 330, City = -165),
+             test  = c(Everton = 410, Draw = 250, City = -165))
+
+first_share <- function(prices) {
+  result <- parlayapiR::pa_devig(prices, odds_format = "american")
+  round(100 * result$fair_prob[1], 2)
+}
+apply(nhl, 1, first_share)  # 67.44, 69.57
+apply(epl, 1, first_share)  # 18.65, 17.75
+```
+
+Everton falls to **17.75%**. Proportional margin removal divides each
+implied probability by the sum for the whole market. Changing the draw
+changes that sum. Keep the complete quote at each observation and flag a
+missing outcome before calculating. Save the raw price separately if your
+alert is about the payout.
+
+The starting prices are FanDuel examples from December 28, 2026 at
+03:13 UTC. You can edit them in the browser and compare with Python.
+
+* [NHL in Canada](https://parlay-api.com/tools/nhl-odds-canada?utm_source=r_package&utm_medium=lesson&utm_campaign=r_ref_move_nhl_ca) · Set Colorado to +220 and leave Anaheim alone.
+* [LNH au Canada](https://parlay-api.com/tools/cotes-lnh?utm_source=r_package&utm_medium=lesson&utm_campaign=r_ref_move_lnh_ca) · Passez la cote du Colorado à +220. Que devient la probabilité des Ducks?
+* [Fútbol en español](https://parlay-api.com/tools/cuotas-futbol-1x2?utm_source=r_package&utm_medium=lesson&utm_campaign=r_ref_move_futbol_es) · Cambia solo la cuota del empate a +250 y fíjate en el Everton.
+* [Futebol em português](https://parlay-api.com/tools/odds-futebol-1x2?utm_source=r_package&utm_medium=lesson&utm_campaign=r_ref_move_futebol_br) · Troque só a odd do empate para +250 e confira a porcentagem do Everton.
+
+One standard pregame odds request for one league, one market and one
+region covers all available outcomes in that response. A three-way result
+still costs one credit. Checking every five minutes for four hours on 20
+days uses 960 credits, within Free. Every minute uses 4,800, within Starter.
+Budget separately for another league, retries and other requests.
+
 ## Do the schedules describe the same games?
 
 [Match games across two sports APIs](https://jacobiusmakes.github.io/parlayapi-notebooks/match-games/) before you join odds in R. Start with the fictional basketball schedules and apply the verified NVU name. At five minutes, two pairs qualify. At zero minutes, only one does.
