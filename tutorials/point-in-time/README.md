@@ -149,6 +149,17 @@ If the Owls now show −130 at the same book for the same game, `prices_differ` 
 
 Use `received_first` and `received_second` for your two download times. The `market_time_raw` columns preserve the supplied market clocks when available. Two observations cannot tell you when a price moved or whether it moved and came back. The preview does not establish settlement rules or a specific period.
 
+### Can a team stay at the same price and still trigger an alert?
+
+Keep Anaheim at -250 and change only Colorado. A price alert on Anaheim
+should stay quiet. An alert on Anaheim's share of the two implied
+probabilities can still fire. Store each complete market together so you
+can tell the two alerts apart.
+
+[Run the hockey and three-way football examples in R](https://jacobiusmakes.github.io/parlayapiR/#how-can-a-probability-move-while-the-price-stands-still).
+The examples use two saved starting markets and two hypothetical changes.
+You can change one price at a time in English, French, Spanish or Portuguese.
+
 ### How many quotes could you compare?
 
 Imagine your first NBA download has three quotes. In the second, one
