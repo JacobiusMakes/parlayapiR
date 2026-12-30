@@ -2,6 +2,8 @@
 
 Start with a reproducible example or look up the inputs and return value of a function in the [R package reference](reference/index.html).
 
+[Where did the NFL forecast gap come from?](articles/nfl-forecast-gap.html) The model and the market picked the same team in 879 games. Reproduce the comparison in base R with the full four-season CSV.
+
 ## How much does an NBA odds dashboard cost?
 
 Suppose you have a price chart, a table of games and a list of books.

@@ -7,3 +7,4 @@
 ^pkgdown$
 ^docs$
 ^vignettes/scoring-basketball-forecasts\.Rmd$
+^vignettes/nfl-forecast-gap\.Rmd$
