@@ -1,0 +1,122 @@
+---
+title: "613 correct picks each. Where did the NFL forecast gap come from?"
+description: "Reproduce a four-season comparison of 1,084 NFL probabilities in base R. Separate games where a model and the market agreed from games where they picked opposite teams."
+---
+
+```{r setup, include=FALSE}
+here <- normalizePath(Sys.getenv("GITHUB_WORKSPACE", unset = "."))
+repeat {
+  assets <- file.path(here, "pkgdown", "assets", "nfl-gap")
+  if (file.exists(file.path(assets, "forecasts.csv"))) break
+  parent <- dirname(here)
+  if (parent == here) stop("Cannot find the paired NFL forecasts.")
+  here <- parent
+}
+knitr::opts_knit$set(root.dir = assets)
+```
+
+Cincinnati beat Jacksonville 34–31 in December 2023. A simple ratings model had given Jacksonville a 54% chance. The archived odds put it at 81% after removing the margin. Both picked the loser. Which forecast would you rather have put your name on?
+
+That game is a good reason to keep the rows where two forecasts agree. Across four NFL seasons the model and the market backed the same side 879 times, getting exactly 613 of those games right apiece. **Those games accounted for 75% of the market’s overall advantage on squared error.**
+
+[Download the 1,084 forecasts](../nfl-gap/forecasts.csv) and [the R script](../nfl-gap/compare.R). Save both in the same directory, open R there and run `source("compare.R")`. The analysis needs only base R. No account or packages to install.
+
+## Start with the upset
+
+The label is 1 for a home win and 0 for an away win. The error for Jacksonville is the distance from its home win probability to zero, squared. Predict 81% and the miss costs more than twice as much as predicting 54%.
+
+```{r example}
+g <- read.csv("forecasts.csv", stringsAsFactors = FALSE)
+stopifnot(nrow(g) == 1084, !anyDuplicated(g$game_id), !anyNA(g),
+          all(g$home_win %in% 0:1), all(g$season %in% 2022:2025),
+          all(g$model_home >= 0 & g$model_home <= 1),
+          all(g$market_home >= 0 & g$market_home <= 1))
+g$model_error <- (g$model_home - g$home_win)^2
+g$market_error <- (g$market_home - g$home_win)^2
+g$gap <- g$model_error - g$market_error
+jax <- g[g$game_id == "2023_13_CIN_JAX", ]
+print(round(jax[c("model_home", "market_home", "model_error", "market_error")], 4))
+```
+
+Jacksonville is the biggest swing **in the model’s favor** among games with the same pick. Over all 879, the market had the smaller error 580 times. The size of each swing matters too.
+
+## Split the games before scoring
+
+Multiplying the two distances from 50% gives a positive number when the forecasts lean the same way and a negative number when they disagree. A forecast of exactly 50% gets its own group, so the five neutral games still count toward the overall score.
+
+```{r partition}
+side <- (g$model_home - 0.5) * (g$market_home - 0.5)
+g$group <- ifelse(side > 0, "Same pick",
+                  ifelse(side < 0, "Opposite picks", "Neutral"))
+same <- g[g$group == "Same pick", ]
+print(c(games = nrow(same),
+        model_hits = sum((same$model_home > 0.5) == same$home_win),
+        market_hits = sum((same$market_home > 0.5) == same$home_win),
+        market_closer = sum(same$gap > 0)))
+```
+
+The mean squared error on a binary outcome is the Brier score. Lower is better. For this comparison a positive gap means the market did better. To see how much each group contributed, sum the paired differences within each group and divide by the total difference across all games.
+
+```{r results}
+groups <- c("Same pick", "Opposite picks", "Neutral")
+by_group <- function(x) {
+  s <- split(x, factor(x$group, levels = groups))
+  total <- sum(x$gap)
+  do.call(rbind, lapply(s, function(z) {
+    data.frame(games = nrow(z), model = mean(z$model_error),
+               market = mean(z$market_error), per_game = mean(z$gap),
+               gap_sum = sum(z$gap),
+               share_pct = if (abs(total) < 1e-10) NA_real_ else 100 * sum(z$gap) / total)
+  }))
+}
+scores <- by_group(g)
+print(round(scores, 4))
+print(round(colMeans(g[c("model_error", "market_error")]), 4))
+```
+
+```{r checks, include=FALSE}
+stopifnot(nrow(same) == 879, sum(same$gap > 0) == 580,
+          sum((same$model_home > 0.5) == same$home_win) == 613,
+          nrow(jax) == 1, jax$gap == min(same$gap),
+          identical(as.integer(scores$games), c(879L, 200L, 5L)),
+          all(round(scores$share_pct, 1) == c(75.0, 24.4, 0.6)),
+          round(mean(g$model_error), 4) == 0.2271,
+          round(mean(g$market_error), 4) == 0.2105)
+```
+
+The model scored **0.2271** and the market **0.2105**. The average gap was actually larger when the picks were opposite, about 0.0221 per game versus 0.0154 when they agreed. But there were more than four times as many agreements. Giving each group equal weight would change the question.
+
+## Was one season doing all the work?
+
+```{r seasons}
+season_share <- vapply(split(g, g$season), function(x) {
+  by_group(x)["Same pick", "share_pct"]
+}, numeric(1))
+print(round(season_share, 1))
+```
+
+```{r chart, echo=FALSE, fig.width=7, fig.height=3.5, fig.alt="Same-pick games accounted for 82.3%, 73.1%, 66.3% and 75.8% of the net score gap in 2022 through 2025."}
+stopifnot(all(round(season_share, 1) == c(82.3, 73.1, 66.3, 75.8)))
+par(mar = c(1, 4.2, 2.4, 0.5), las = 1, family = "sans")
+vals <- rev(season_share)
+y <- barplot(vals, horiz = TRUE, col = "#006B65", border = NA,
+             xlim = c(0, 102), axes = FALSE, cex.names = 1.05)
+text(vals + 2, y, labels = sprintf("%.1f%%", vals), adj = 0, font = 2)
+title("Share of the net score gap from same-pick games", adj = 0, cex.main = 1.05)
+```
+
+All four seasons clear 60%. This percentage is a share of a **net difference**. A group that favors the other forecast can contribute a negative share, and another can exceed 100%. In a near tie, report the raw differences instead.
+
+## Try this on your own model
+
+Keep a row for every eligible game, including the boring ones. Record both estimates at the same deadline, preserve the game identifier and report any missing forecasts. Grade on the same decided games. A second comparison limited to disagreements tells you how often changing sides mattered.
+
+[See the NFL model, original game file and a current odds example](https://parlay-api.com/tools/build-nfl-betting-model?utm_source=r_reference&utm_medium=research&utm_campaign=nfl_same_pick&utm_content=own_board). The example includes the monthly cost of recording a board at two different intervals. You can reproduce every result here from the free CSV above.
+
+## Data and limits
+
+The rows cover decided NFL regular-season games in 2022–2025. The model used pre-week Elo ratings and a logistic regression fitted on earlier seasons starting in 2021. The market estimate normalizes the two inverse decimal odds to sum to one. [Full method and reproducible model](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/fe3e8108126817694c0ae9e53263f9fe01c69ebf/labs/nfl-market-benchmark/STUDY.md).
+
+We looked at this grouping after seeing the overall results. The archived prices have no matched observation clock and could reflect later news. Seasons share teams and training history. The comparison describes these games only and cannot establish betting returns.
+
+[Lee Sharpe’s schedules via nflverse](https://github.com/nflverse/nflverse-data/releases/tag/schedules), retrieved December 22, 2026. ParlayAPI derived the two probabilities and game labels, then grouped the errors for this analysis. The data and derived rows are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). ParlayAPI sells sports data. The underlying games came from the public archive.
