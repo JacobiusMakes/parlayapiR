@@ -17,7 +17,11 @@ The package includes both fictional books' quotes at one observation time. You c
 
 ## First time using the package?
 
-Run these two commands once while online. If you already have the package, skip to the game below. The fictional game uses no API credits.
+[Run the Comets example in your browser](https://webr.r-wasm.org/latest/#code=eJydVFFv0zAQ%2FismFMlBaboOkFBFnqa9oGmgAeKhmaprck1MEzuznXVlGr%2Bds52024AX%2BtDWd9%2Fdfffd2cv7SEKL0SLSWCNoA016FSVRB7Ym46xWLc52uF71BvXsKcbinSXMS3ap2Bb3rEaNKfus0Rh21cuUndUgK2S2RobGihYssjU2asdAlkz3kkEFQqa5PLg%2FTNlJ%2BvZ9LsWG8RfyZ1GD5mZvLLbpRjTIOyi2QEkzlhNJ3cAeOnGVR3Ec55IxoqoXCyGNhabhTyEJ09gpkxVkr63tzGI2K1Tb9lLYfaqnbd9YcYvaYKp0RfgjzAUSYgemDT5XrRFrDXrPjzXIuBF3tte%2Bkce084jEKsGCo5FHrZK4b4TE6VHSH0ZJV5S6%2BOvnX50nrO2N%2Fa70llxfr76dE4uKZmocB5e0ERYXi41W7ccvny75wHBAOZBHL%2F33RJQscxUOvKZzV%2BI6J0lVJzZSWS612nEHjx12fjGkWibMSSvK0KOTFmWBKxotBhPsYL%2ByCG04uuUajjEVWCu1NSOfiTu1sKVxLJfza3I7oHcXvvbkEJ2EgENyonPTKxsEKFVauFXQayHLhDXQdc2eG7xZNShDJ75uHCds08vCCiW5iNm9m0MLeovW5%2FGgyWBYLoVjNAKcf%2FQMvxN3IbyQ9Wk9CMjYMwkD9igiAUQZaAfXRPWWZMRRgj8yeLxPcHqRMIMWb3pognniLnbCvGzhcrj9SzeazL5nWpfQFXGlhgKUjI%2Bj6UuLAuTB3NHR7c5DfJB5UmJBt7dxvDtYjSErq1aDhw%2FA0XUIzWULd4RwoVBVGit6BPiY7xcL4w1Y2nO4o8g1PRZeItQV8hB%2FxKxJdr%2BGxzUb0oVL66KHRT0inAzDhg4Mn0eS%2BL7zMBtXcux6ORxdtizLozOalzV59OTG0K5VtuZBvCybJ8z%2FzbLT9ORd7HNLy%2F%2BXGyUowPKxNltrhO0Ub1EuCKtVL0s%2BPzmZ%2BZrJaUwP26s8pzyHwPPh%2FS2ZpHV2D6I5ho6P82sfP50nb1yGMUH0cP0b%2BLIg4w%3D%3D&jz). Press **Run** and wait for webR to download the package into your browser session. Change `estimate` from 0.48 to 0.50 and run it again. The price stays at 2.05. Why does the estimated net return change sign? No account or API key needed.
+
+**Using R on your computer?** The example file first shipped with parlayapiR 0.1.8. If you already have the package, check `packageVersion("parlayapiR")`. With 0.1.8 or newer, skip to the game. If an older version is loaded, restart R before updating.
+
+For a new install or an update, run both commands once while online. The fictional game uses no API credits.
 
 ```{r, eval=FALSE}
 install.packages(c("httr2", "jsonlite"), repos = "https://cloud.r-project.org")
