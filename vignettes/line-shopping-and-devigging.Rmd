@@ -15,6 +15,16 @@ The Comets are playing the Owls. North lists the Comets at **−110** and South 
 
 The package includes both fictional books' quotes at one observation time. You can run the exercise offline after installation. A second game between the same teams and a point spread sit in the file alongside the moneyline.
 
+## First time using the package?
+
+Run these two commands once while online. If you already have the package, skip to the game below. The fictional game uses no API credits.
+
+```{r, eval=FALSE}
+install.packages(c("httr2", "jsonlite"), repos = "https://cloud.r-project.org")
+install.packages("parlayapiR", repos = "https://jacobiusmakes.github.io/parlayapiR/r",
+                 type = "source")
+```
+
 ## Find the right game and market
 
 ```{r}
@@ -87,6 +97,16 @@ At 50%, the estimated net return on one unit is +0.025 units. At 48%, it falls t
 ## Inspect a current basketball board
 
 [Open the public NBA preview](https://parlay-api.com/try) to inspect a small current sample without a key. Check the event ID, teams, book, market, priced outcome and available update time before comparing offers. An empty result tells you only what that request returned.
+
+What would it cost to refresh the board? Suppose your script runs for four hours on each of 20 game days. One NBA moneyline request covers the available games for one region. At one credit per request, the number of refreshes matters more than the number of games.
+
+```{r}
+minutes_between_checks <- c(5, 1)
+data.frame(minutes_between_checks,
+           monthly_credits = 4 * 60 * 20 / minutes_between_checks)
+```
+
+Five-minute checks use 960 of the 1,000 free monthly credits. Checking every minute uses 4,800 credits, which fits [Starter at $5 a month](https://parlay-api.com/signup?tier=starter&billing_interval=month&utm_source=r_package&utm_medium=vignette&utm_campaign=r_game_nights&utm_content=one_minute). These estimates assume a fresh allowance, one call per interval and no retries. [Compare plans](https://parlay-api.com/pricing) if you also collect other markets.
 
 For a metered account request, [open signup](https://parlay-api.com/signup?utm_source=r_package&utm_medium=vignette&utm_campaign=r_moneyline_report) and set `PARLAY_API_KEY` privately in your environment. Run the following code when you want to request the NBA moneyline board against your allowance. The explicit `odds_format` requests the units used in the exercise.
 
